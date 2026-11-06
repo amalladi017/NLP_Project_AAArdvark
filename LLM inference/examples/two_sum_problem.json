@@ -1,0 +1,12 @@
+{
+  "id": "demo-two-sum",
+  "title": "A + B",
+  "description": "Given two integers A and B, print their sum.",
+  "input_format": "One line containing two integers A and B.",
+  "output_format": "Print one integer: A + B.",
+  "time_limit": 1.0,
+  "memory_limit": 256,
+  "examples": [
+    {"input": "2 3\n", "output": "5\n"}
+  ]
+}
