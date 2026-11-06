@@ -1,0 +1,34 @@
+{
+  "schema_version": "aardvark-inference-v1",
+  "fingerprint": "4b32cb48e7d8c7bd43aeacea25ba59bb1383b8a8789f8d9134cfbee43dc4b1b7",
+  "timestamp_utc": "2026-11-06T03:39:53.813124+00:00",
+  "status": "failed",
+  "problem_id": "demo-two-sum",
+  "problem_title": "A + B",
+  "model": {
+    "id": "gemini-2.5-flash",
+    "variant": "baseline",
+    "checkpoint": "unspecified",
+    "backend": "gemini"
+  },
+  "prompt": {
+    "version": "codeforces-python-v1",
+    "sha256": "35cc45f384e79dccdfde88fb826fa28d59b873fb085ca11599874dec019573b9",
+    "system": "You are a competitive programming assistant. Solve the supplied problem using Python 3 and only the information in the problem statement. Return only complete, executable Python 3 source code. Do not include Markdown fences, explanations, or commentary. Use only the Python standard library. Read input from standard input and write output to standard output. Do not access the internet.",
+    "user": "Problem ID: demo-two-sum\n\nTitle: A + B\n\nProblem statement:\nGiven two integers A and B, print their sum.\n\nInput format:\nOne line containing two integers A and B.\n\nOutput format:\nPrint one integer: A + B.\n\nTime limit (seconds): 1.0\n\nMemory limit (MB): 256\n\nExample 1 input:\n2 3\n\nExample 1 output:\n5\n\n\nWrite the Python 3 solution now."
+  },
+  "generation_config": {
+    "max_tokens": 2048,
+    "temperature": 0.0,
+    "seed": 42
+  },
+  "generation": {
+    "raw_response": null,
+    "generated_code": null,
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_seconds": 2.395055,
+    "finish_reason": null
+  },
+  "error": "ClientError: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://ai.google.dev/gemini-api/docs/get-started).', 'status': 'NOT_FOUND'}}"
+}
