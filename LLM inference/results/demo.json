@@ -1,0 +1,34 @@
+{
+  "schema_version": "aardvark-inference-v1",
+  "fingerprint": "acbc9d37d73ad7645279320635ad76ca7ff2ffdb80eea9e228b2fe60c71544df",
+  "timestamp_utc": "2026-11-05T15:12:37.656861+00:00",
+  "status": "completed",
+  "problem_id": "demo-two-sum",
+  "problem_title": "A + B",
+  "model": {
+    "id": "local-coding-model",
+    "variant": "baseline",
+    "checkpoint": "unspecified",
+    "backend": "mock"
+  },
+  "prompt": {
+    "version": "codeforces-python-v1",
+    "sha256": "35cc45f384e79dccdfde88fb826fa28d59b873fb085ca11599874dec019573b9",
+    "system": "You are a competitive programming assistant. Solve the supplied problem using Python 3 and only the information in the problem statement. Return only complete, executable Python 3 source code. Do not include Markdown fences, explanations, or commentary. Use only the Python standard library. Read input from standard input and write output to standard output. Do not access the internet.",
+    "user": "Problem ID: demo-two-sum\n\nTitle: A + B\n\nProblem statement:\nGiven two integers A and B, print their sum.\n\nInput format:\nOne line containing two integers A and B.\n\nOutput format:\nPrint one integer: A + B.\n\nTime limit (seconds): 1.0\n\nMemory limit (MB): 256\n\nExample 1 input:\n2 3\n\nExample 1 output:\n5\n\n\nWrite the Python 3 solution now."
+  },
+  "generation_config": {
+    "max_tokens": 1024,
+    "temperature": 0.0,
+    "seed": 42
+  },
+  "generation": {
+    "raw_response": "a, b = map(int, input().split())\nprint(a + b)\n",
+    "generated_code": "a, b = map(int, input().split())\nprint(a + b)\n",
+    "input_tokens": null,
+    "output_tokens": null,
+    "latency_seconds": 1.1e-05,
+    "finish_reason": "mock"
+  },
+  "error": null
+}

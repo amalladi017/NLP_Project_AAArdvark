@@ -1,0 +1,33 @@
+{
+  "schema_version": "aardvark-inference-v1",
+  "fingerprint": "c3af083bbd0c0c82a328bbe3c8e526985f3d0f02201bf29ab6a2ab81a748fad4",
+  "timestamp_utc": "2026-11-06T03:56:23.052242+00:00",
+  "status": "completed",
+  "problem_id": "demo-two-sum",
+  "problem_title": "A + B",
+  "model": {
+    "id": "gemini-3.8-flash",
+    "variant": "baseline",
+    "checkpoint": "unspecified",
+    "backend": "gemini"
+  },
+  "prompt": {
+    "version": "codeforces-python-v1",
+    "sha256": "35cc45f384e79dccdfde88fb826fa28d59b873fb085ca11599874dec019573b9",
+    "system": "You are a competitive programming assistant. Solve the supplied problem using Python 3 and only the information in the problem statement. Return only complete, executable Python 3 source code. Do not include Markdown fences, explanations, or commentary. Use only the Python standard library. Read input from standard input and write output to standard output. Do not access the internet.",
+    "user": "Problem ID: demo-two-sum\n\nTitle: A + B\n\nProblem statement:\nGiven two integers A and B, print their sum.\n\nInput format:\nOne line containing two integers A and B.\n\nOutput format:\nPrint one integer: A + B.\n\nTime limit (seconds): 1.0\n\nMemory limit (MB): 256\n\nExample 1 input:\n2 3\n\nExample 1 output:\n5\n\n\nWrite the Python 3 solution now."
+  },
+  "generation_config": {
+    "max_tokens": 8192,
+    "sampling": "model-default"
+  },
+  "generation": {
+    "raw_response": "import sys\n\ndef main():\n    line = sys.stdin.read().split()\n    if line:\n        a = int(line[0])\n        b = int(line[1])\n        print(a + b)\n\nif __name__ == '__main__':\n    main()",
+    "generated_code": "import sys\n\ndef main():\n    line = sys.stdin.read().split()\n    if line:\n        a = int(line[0])\n        b = int(line[1])\n        print(a + b)\n\nif __name__ == '__main__':\n    main()\n",
+    "input_tokens": 177,
+    "output_tokens": 64,
+    "latency_seconds": 4.445907,
+    "finish_reason": "STOP"
+  },
+  "error": null
+}
