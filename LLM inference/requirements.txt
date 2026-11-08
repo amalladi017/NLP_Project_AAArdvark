@@ -1,3 +1,0 @@
-# Test API
-google-genai
-python-dotenv
