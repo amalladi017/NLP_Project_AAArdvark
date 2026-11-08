@@ -2,13 +2,13 @@
 
 **Scope:** one Codeforces-style problem JSON → one fixed/versioned prompt → one local-model response → one JSON result. No RAG, no Gemini API, no Docker implementation, no untrusted code execution, and no hardware telemetry in this module. Alex owns Docker and resource monitoring.
 
-## Start on any laptop (no model, GPU, Docker, or dependencies needed)
+## Start on any laptop (no model, GPU, or Docker needed)
 
 From this folder:
 
 ```bash
-python -m unittest discover -s tests -v
-python -m aardvark_inference --input examples/two_sum_problem.json --output results/demo.json --backend mock --model demo-parent --checkpoint demo
+uv run python -m unittest discover -s tests -v
+uv run python -m aardvark_inference --input examples/two_sum_problem.json --output results/demo.json --backend mock --model demo-parent --checkpoint demo
 ```
 
 Inspect `results/demo.json`. **Mock mode only validates the data flow; it is not a meaningful LLM evaluation.** The example question is synthetic and not part of the real Codeforces test set.
@@ -24,7 +24,7 @@ llama-server -m C:\models\coding-model.gguf --host 127.0.0.1 --port 8080 -c 4096
 Then, from the project directory (example for Windows PowerShell):
 
 ```powershell
-python -m aardvark_inference --input examples/two_sum_problem.json --output results/real_model.json --backend local --base-url http://127.0.0.1:8080/v1 --model local-coding-model --variant baseline --checkpoint my-exact-gguf-hash --max-tokens 1024 --temperature 0
+uv run python -m aardvark_inference --input examples/two_sum_problem.json --output results/real_model.json --backend local --base-url http://127.0.0.1:8080/v1 --model local-coding-model --variant baseline --checkpoint my-exact-gguf-hash --max-tokens 1024 --temperature 0
 ```
 
 The exact AMD GPU backend setup is separate from this starter; first confirm llama.cpp has a working AMD-compatible build. If you use another compatible local serving implementation, keep the same `/v1/chat/completions` response contract.
