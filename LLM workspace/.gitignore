@@ -1,3 +1,4 @@
 state/
+combined-results/
 .agent-build/
 __pycache__/

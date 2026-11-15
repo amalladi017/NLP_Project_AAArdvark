@@ -43,6 +43,11 @@ does not have one, so no separate Python install is needed.
 | `LLM workspace/` | Sandboxed agent cluster: host orchestration scripts plus three container images |
 | `Experiment Controller/` | `experiment.sh` / `experiment.ps1` wrappers that drive the cluster |
 
+To pass an answer from `aardvark_inference` through the MCP sandbox and check
+the problem's examples, run `uv run run_combined.py --problem "../LLM inference/examples/two_sum_problem.json" --backend mock`
+from `LLM workspace/`. The workspace README describes the saved reports and
+the Gemini option.
+
 Each directory has its own README with details.
 
 ## Dependencies
