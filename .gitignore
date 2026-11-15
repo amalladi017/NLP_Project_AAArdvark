@@ -1,0 +1,5 @@
+# uv creates a single environment at the repo root; uv.lock IS committed.
+.venv/
+__pycache__/
+*.pyc
+.env

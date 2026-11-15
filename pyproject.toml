@@ -1,0 +1,47 @@
+# One uv project for the whole repository: a single pyproject.toml, a single
+# uv.lock and a single .venv at the repo root. uv searches upward from the
+# working directory for this file, so `uv run ...` works from any subdirectory
+# (the scripts in "Experiment Controller" rely on that).
+#
+# This project uses uv, not pip:
+#   uv sync                  create/refresh the .venv from uv.lock
+#   uv run <script.py>       run a script in that environment
+#   uv add <package>          add a dependency (updates pyproject + uv.lock)
+[project]
+name = "aardvark"
+version = "0.1.0"
+description = "AAArdvark: LLM inference interface and sandboxed agent cluster"
+readme = "README.md"
+# 3.12 matches the FROM python:3.12-slim pinned by the Dockerfiles in
+# "LLM workspace", so the host environment and the containers agree.
+requires-python = ">=3.12"
+dependencies = [
+    # Gemini backend ("LLM inference"/aardvark_inference/backends.py)
+    "google-genai>=1.0",
+    # Loads GEMINI_API_KEY from a .env file instead of the shell environment
+    "python-dotenv>=1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# The host-side orchestration scripts ("LLM workspace"/run_agent.py,
+# sandbox.py, runner.py) are deliberately standard-library only. The only
+# importable package in the repo is aardvark_inference, which lives in a
+# directory whose name contains a space -- so name its path explicitly
+# instead of letting the build backend infer it from the project name.
+[tool.hatch.build.targets.wheel]
+packages = ["LLM inference/aardvark_inference"]
+
+# Not installed by `uv sync`; these mirror what the container images install
+# (agent/Dockerfile and mcp/Dockerfile), so the same pins are editable and
+# type-checkable on the host. Install one with: uv sync --group agent
+[dependency-groups]
+agent = [
+    "mcp>=1.2",          # "LLM workspace"/agent/agent_loop.py: from mcp import Client
+    "google-genai>=1.0", # "LLM workspace"/agent/agent_loop.py: Gemini backend
+]
+mcp-server = [
+    "mcp>=2,<3",         # "LLM workspace"/mcp_server.py: MCPServer
+]
