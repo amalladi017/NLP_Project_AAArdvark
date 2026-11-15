@@ -1,5 +1,36 @@
 # Aardvark sandboxed agent
 
+## Combined inference and sandbox check (local integration)
+
+`run_combined.py` connects the existing `aardvark_inference` single-question
+worker to this workspace. It first writes the worker's versioned inference JSON,
+then passes its generated Python code to the MCP `write_code` and `run_code`
+tools. It compares sandbox stdout with every example in the problem JSON and
+calls `submit_answer` only if all examples pass. The outer cluster is removed
+after the question; Docker images and the durable submissions volume are reused.
+
+From `LLM workspace/`:
+
+```bash
+uv run run_agent.py build
+uv run run_combined.py --problem "../LLM inference/examples/two_sum_problem.json" --backend mock
+uv run run_combined.py --problem "../LLM inference/examples/two_sum_problem.json" --backend gemini --model gemini-3.8-flash
+```
+
+On Windows, the existing project-root virtual environment can run the bridge
+directly if `uv` is not on `PATH`:
+
+```powershell
+& '..\.venv\Scripts\python.exe' run_combined.py --problem '..\LLM inference\examples\two_sum_problem.json' --backend mock
+```
+
+The mock backend is a fixed two-sum response. Use the range-sum fixture to
+check that the bridge rejects an incorrect answer. Results are saved under
+`combined-results/` as both the original inference JSON and a combined report
+with example checks. A passing example check is not an official or hidden-test
+grade. Gemini requires `GEMINI_API_KEY` in the environment or a discoverable
+`.env` file.
+
 An LLM solves a programming problem without ever touching a filesystem, a
 shell, or the network — and the whole thing runs inside **one** host container,
 so stopping it is guaranteed total.

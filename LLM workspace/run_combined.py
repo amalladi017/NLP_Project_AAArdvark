@@ -1,0 +1,126 @@
+"""Generate one answer with aardvark_inference, then check it in the MCP sandbox.
+
+Examples:
+  python run_combined.py --problem "../LLM inference/examples/two_sum_problem.json" --backend mock
+  python run_combined.py --problem "../LLM inference/examples/two_sum_problem.json" --backend gemini
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+INFERENCE_DIR = HERE.parent / "LLM inference"
+RESULTS_DIR = HERE / "combined-results"
+
+
+def display(value: str, *, error: bool = False) -> None:
+    """Write UTF-8 output even when the Windows console uses a legacy code page."""
+    stream = sys.stderr if error else sys.stdout
+    stream.buffer.write(value.encode("utf-8", errors="replace"))
+    stream.flush()
+
+
+def agent_summary(output: str) -> dict | None:
+    decoder = json.JSONDecoder()
+    for match in re.finditer(r"\{", output):
+        try:
+            value, _ = decoder.raw_decode(output[match.start():])
+        except json.JSONDecodeError:
+            continue
+        if isinstance(value, dict) and "submitted" in value and "trace" in value:
+            return value
+    return None
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--problem", required=True, type=Path)
+    parser.add_argument("--backend", choices=("mock", "gemini", "local"), default="mock")
+    parser.add_argument("--model")
+    parser.add_argument("--variant", default="baseline")
+    parser.add_argument("--checkpoint", default="unspecified")
+    parser.add_argument("--base-url", default="http://127.0.0.1:8080/v1")
+    args = parser.parse_args()
+    model = args.model or {
+        "mock": "mock",
+        "gemini": "gemini-3.8-flash",
+        "local": "local-coding-model",
+    }[args.backend]
+
+    problem = args.problem.resolve()
+    if not problem.is_file():
+        parser.error(f"problem file not found: {problem}")
+    question = json.loads(problem.read_text(encoding="utf-8-sig"))
+    slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", str(question.get("id", "problem"))).strip("-")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    prefix = RESULTS_DIR / f"{stamp}-{slug}"
+    inference_path = prefix.with_suffix(".inference.json")
+    report_path = prefix.with_suffix(".combined.json")
+
+    inference_command = [
+        sys.executable, "-m", "aardvark_inference", "--input", str(problem),
+        "--output", str(inference_path), "--backend", args.backend,
+        "--model", model, "--variant", args.variant,
+        "--checkpoint", args.checkpoint,
+    ]
+    if args.backend == "local":
+        inference_command += ["--base-url", args.base_url]
+    inference_run = subprocess.run(inference_command, cwd=INFERENCE_DIR,
+                                   capture_output=True, text=True, encoding="utf-8",
+                                   errors="replace")
+    display(inference_run.stdout)
+    if inference_run.stderr:
+        display(inference_run.stderr, error=True)
+    inference = json.loads(inference_path.read_text(encoding="utf-8")) if inference_path.exists() else None
+
+    agent_run = None
+    summary = None
+    submission = None
+    if inference_run.returncode == 0:
+        command = [
+            sys.executable, str(HERE / "run_agent.py"), "solve", "--problem", str(problem),
+            "--backend", "precomputed", "--model", model,
+            "--inference-result", str(inference_path), "--reset", "--quiet",
+        ]
+        agent_run = subprocess.run(command, cwd=HERE, capture_output=True,
+                                   text=True, encoding="utf-8", errors="replace")
+        display(agent_run.stdout)
+        if agent_run.stderr:
+            display(agent_run.stderr, error=True)
+        summary = agent_summary(agent_run.stdout)
+        saved = HERE / "state" / "submission.json"
+        if saved.is_file() and agent_run.returncode == 0 and summary and summary.get("submitted"):
+            submission = json.loads(saved.read_text(encoding="utf-8"))
+
+    passed = bool(inference_run.returncode == 0 and agent_run is not None
+                  and agent_run.returncode == 0 and summary
+                  and summary.get("submitted") and submission)
+    report = {
+        "schema_version": "aardvark-combined-v1",
+        "status": "examples_passed" if passed else "failed",
+        "problem_id": question.get("id"),
+        "inference_result_path": str(inference_path),
+        "inference": inference,
+        "agent_exit_code": agent_run.returncode if agent_run else None,
+        "agent_summary": summary,
+        "submission": submission,
+    }
+    temporary = report_path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    temporary.replace(report_path)
+    print(f"combined report: {report_path}")
+    print(f"status: {report['status']}")
+    return 0 if passed else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

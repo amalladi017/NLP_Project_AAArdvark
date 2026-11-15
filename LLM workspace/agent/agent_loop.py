@@ -322,6 +322,59 @@ async def run_mock(session: Client, tools: list, *, monitor: Monitor, **_) -> di
     }
 
 
+async def run_precomputed(session: Client, tools: list, *, monitor: Monitor, **_) -> dict:
+    """Run code produced by aardvark_inference through the MCP sandbox."""
+    payload = json.loads(os.environ["AARDVARK_INFERENCE_PAYLOAD"])
+    code = payload["code"]
+    examples = payload["examples"]
+    trace: list[dict] = []
+
+    async def call(name: str, arguments: dict | None = None) -> str:
+        monitor.turn(len(trace) + 1, len(examples) + 3)
+        monitor.tool_call(name, arguments or {})
+        if name == "write_code":
+            monitor.code(code)
+        response = await session.call_tool(name, arguments or {})
+        result = "\n".join(
+            block.text for block in response.content if getattr(block, "text", None)
+        ) or "(no output)"
+        monitor.tool_result(result)
+        trace.append({"name": name, "result": result[:4000]})
+        return result
+
+    await call("get_question")
+    written = await call("write_code", {"code": code})
+    if written.startswith("ERROR") or "SyntaxError" in written:
+        return {"submitted": False, "reason": "code was not accepted", "trace": trace,
+                "turns": len(trace), "tool_calls": len(trace)}
+    if not examples:
+        return {"submitted": False, "reason": "problem has no examples to check",
+                "trace": trace, "turns": len(trace), "tool_calls": len(trace)}
+
+    checks = []
+    for number, example in enumerate(examples, 1):
+        result = await call("run_code", {"stdin": example["input"]})
+        marker = "\n\nstdout:\n"
+        output = result.split(marker, 1)[1].split("\n\nstderr:\n", 1)[0] if marker in result else ""
+        passed = (result.startswith("exit_code: 0\n")
+                  and output.split() == example["output"].split())
+        checks.append({"example": number, "passed": passed,
+                       "expected": example["output"], "actual": output})
+        if not passed:
+            return {"submitted": False, "reason": f"example {number} failed",
+                    "checks": checks, "trace": trace,
+                    "turns": len(trace), "tool_calls": len(trace)}
+
+    confirmed = await call("submit_answer", {
+        "reasoning": f"Inference result {payload['fingerprint'][:12]} passed "
+                     f"{len(examples)} provided example(s)."
+    })
+    stored = "Stored as submissions row " in confirmed
+    return {"submitted": stored, "reason": None if stored else confirmed,
+            "checks": checks, "trace": trace,
+            "turns": len(trace), "tool_calls": len(trace)}
+
+
 # --------------------------------------------------------------------------
 async def amain(args: argparse.Namespace) -> int:
     url = args.mcp_url.rstrip("/")
@@ -349,7 +402,8 @@ async def amain(args: argparse.Namespace) -> int:
                 monitor.note("tools available: "
                              + ", ".join(t.name for t in tools))
 
-                driver = run_mock if args.backend == "mock" else run_gemini
+                driver = (run_mock if args.backend == "mock" else
+                          run_precomputed if args.backend == "precomputed" else run_gemini)
                 summary = await driver(
                     session, tools,
                     model=args.model, max_turns=args.max_turns,
@@ -390,7 +444,7 @@ def main() -> int:
                     help="retries while the MCP container finishes starting")
     ap.add_argument("--quiet", action="store_true",
                     help="suppress the human-readable monitor; JSON only")
-    ap.add_argument("--backend", choices=("mock", "gemini"), default="mock")
+    ap.add_argument("--backend", choices=("mock", "gemini", "precomputed"), default="mock")
     ap.add_argument("--model", default="gemini-2.5-flash")
     ap.add_argument("--max-turns", type=int, default=MAX_TURNS_DEFAULT)
     ap.add_argument("--max-tokens", type=int, default=4096)

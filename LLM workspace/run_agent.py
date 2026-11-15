@@ -468,6 +468,28 @@ def cmd_solve(ns: argparse.Namespace) -> int:
     if not problem.is_file():
         sys.exit("error: no such problem file: " + str(problem))
 
+    inference_payload = None
+    if ns.backend == "precomputed":
+        if not ns.inference_result:
+            sys.exit("error: precomputed backend requires --inference-result")
+        result = json.loads(Path(ns.inference_result).read_text(encoding="utf-8"))
+        question = json.loads(problem.read_text(encoding="utf-8-sig"))
+        if result.get("status") != "completed" or result.get("problem_id") != question.get("id"):
+            sys.exit("error: inference result is incomplete or belongs to another problem")
+        code = (result.get("generation") or {}).get("generated_code")
+        if not isinstance(code, str) or not code.strip():
+            sys.exit("error: inference result has no generated code")
+        examples = question.get("examples") or []
+        if not isinstance(examples, list) or any(
+            not isinstance(item, dict) or
+            not isinstance(item.get("input"), str) or
+            not isinstance(item.get("output"), str) for item in examples
+        ):
+            sys.exit("error: problem examples must have string input and output")
+        inference_payload = json.dumps({
+            "code": code, "examples": examples, "fingerprint": result["fingerprint"]
+        }, ensure_ascii=True)
+
     started = time.monotonic()
     start_cluster(problem)
     try:
@@ -493,6 +515,8 @@ def cmd_solve(ns: argparse.Namespace) -> int:
             "--cpus", "1.0",
             "--env", "AARDVARK_MCP_URL=http://" + MCP_NAME + ":" + str(MCP_PORT) + "/mcp",
         ]
+        if inference_payload is not None:
+            agent_cmd += ["--env", "AARDVARK_INFERENCE_PAYLOAD=" + inference_payload]
         if ns.backend == "gemini":
             key = os.getenv("GEMINI_API_KEY") or read_dotenv_key()
             if not key:
@@ -630,7 +654,8 @@ def main() -> int:
 
     p = sub.add_parser("solve", help="run the agent against one problem")
     p.add_argument("--problem", required=True, help="problem JSON file")
-    p.add_argument("--backend", choices=("mock", "gemini"), default="mock")
+    p.add_argument("--backend", choices=("mock", "gemini", "precomputed"), default="mock")
+    p.add_argument("--inference-result", help="completed aardvark_inference JSON for precomputed backend")
     p.add_argument("--model", default="gemini-2.5-flash")
     p.add_argument("--max-turns", type=int, default=20)
     p.add_argument("--reset", action="store_true", help="clear state/ first")
