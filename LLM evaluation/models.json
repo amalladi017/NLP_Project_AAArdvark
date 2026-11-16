@@ -24,6 +24,54 @@
       "checkpoint": "gemini-3.7-flash",
       "max_tokens": 8192,
       "sampling": "model-default"
+    },
+    "smollm_smoke": {
+      "backend": "local-docker",
+      "id": "SmolLM2-135M-Instruct",
+      "variant": "q4_k_m-smoke",
+      "checkpoint": "8030f04528538d47bda434f6f0bdf3952c40a58123e4d5e755332f23731a8684",
+      "model_file": "models-cache/SmolLM2-135M-Instruct.Q4_K_M.gguf",
+      "source_url": "https://huggingface.co/QuantFactory/SmolLM2-135M-Instruct-GGUF/resolve/476854d00ede130660aba430d15f9347ad2e7d0e/SmolLM2-135M-Instruct.Q4_K_M.gguf",
+      "sha256": "8030f04528538d47bda434f6f0bdf3952c40a58123e4d5e755332f23731a8684",
+      "server_image": "ghcr.io/ggml-org/llama.cpp@sha256:89fe93c2ef53ea2d09ca9f53db8878a8f57bb6b143eb63c76a9c218fb583b392",
+      "context_size": 4096,
+      "model_memory": "2g",
+      "model_cpus": 2,
+      "max_tokens": 512,
+      "sampling": "auto"
+    },
+    "qwen_coder_05b_smoke": {
+      "backend": "local-docker",
+      "id": "Qwen2.5-Coder-0.5B-Instruct",
+      "variant": "q4_k_m-smoke",
+      "checkpoint": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+      "model_file": "models-cache/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/ebb2015119c907b064c512bf053e945850b5875f/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+      "sha256": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+      "server_image": "ghcr.io/ggml-org/llama.cpp@sha256:89fe93c2ef53ea2d09ca9f53db8878a8f57bb6b143eb63c76a9c218fb583b392",
+      "context_size": 4096,
+      "model_memory": "2g",
+      "model_cpus": 2,
+      "max_tokens": 512,
+      "sampling": "auto"
+    },
+    "qwen_coder_05b_cuda_smoke": {
+      "backend": "local-docker",
+      "id": "Qwen2.5-Coder-0.5B-Instruct",
+      "variant": "q4_k_m-cuda-smoke",
+      "checkpoint": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+      "model_file": "models-cache/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/ebb2015119c907b064c512bf053e945850b5875f/qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+      "sha256": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+      "server_image": "ghcr.io/ggml-org/llama.cpp@sha256:22bd49f4cf68236a63c5a187d7d1867ffb08472611ddfbf0392b6842a1b30d44",
+      "accelerator": "cuda",
+      "gpu_devices": "all",
+      "gpu_layers": 99,
+      "context_size": 4096,
+      "model_memory": "2g",
+      "model_cpus": 2,
+      "max_tokens": 512,
+      "sampling": "auto"
     }
   }
 }
