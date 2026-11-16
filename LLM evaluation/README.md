@@ -16,7 +16,7 @@ the commands below call its Python interpreter directly.
 uv sync --locked
 ```
 
-Start Docker Desktop in Linux-container mode, then build Alex's three grader
+Start Docker Desktop in Linux-container mode, then build the three grader
 images (sandbox, MCP server, agent):
 
 ```powershell
@@ -43,7 +43,7 @@ selection needs an explicit refresh before a new checkout can run this pilot.
 ## 2. Prepare a local model once
 
 For the small CPU smoke test, download the pinned Qwen Coder 0.5B GGUF and
-prepare the llama.cpp model-server image plus our inference-worker image:
+prepare the llama.cpp model-server image plus the inference-worker image:
 
 ```powershell
 & '.\.venv\Scripts\python.exe' 'LLM evaluation/prepare_local_model.py' --model qwen_coder_05b_smoke
@@ -111,10 +111,10 @@ Docker `--gpus all`, and up to 99 GPU layers. Prepare that image, then run:
 ```
 
 Docker must expose an NVIDIA GPU to the container. The preflight stops clearly
-if it cannot; it does not silently switch to CPU. This machine reports no
-NVIDIA adapter in Docker, so the CUDA path has not been run end to end here.
-GPU access applies to the model-server container only; generated code is still
-executed in Alex's separate sandbox.
+if it cannot; it does not silently switch to CPU. Confirm the CUDA path on a
+host with an NVIDIA GPU before using it for an experiment. GPU access applies
+to the model-server container only; generated code still runs in the separate
+code-execution sandbox.
 
 ## 4. Read the results and resume
 
@@ -145,9 +145,10 @@ model startup, generation, grader startup, checks, and cleanup.
 `generation_seconds` is model-request latency and `sandbox_wall_seconds` sums
 grading tool-call times. The difference is **not** just Docker creation time;
 it includes model loading, services starting, and other orchestration work.
-CPU/GPU/RAM/VRAM resource fields remain empty until Alex's metrics are added.
+CPU/GPU/RAM/VRAM resource fields remain empty until resource instrumentation is
+integrated.
 
-On this Windows/Docker host, one Qwen Coder 0.5B CPU question took 48.2 seconds
+In one Windows/Docker smoke run, a Qwen Coder 0.5B CPU question took 48.2 seconds
 end to end: 8.6 seconds of generation and 1.4 seconds in its one sandbox check.
 The remaining 38.2 seconds spans startup, model loading, grader setup, and
 cleanup. This is a single smoke run, not a fixed cost per question; passing
@@ -166,7 +167,7 @@ outer cluster at the end of the question. Images, checkpoints, run reports, and
 the grader's results volume are retained. This isolation has startup cost, but
 the costly downloads and image builds are not repeated per question.
 
-Ahmed can add an original, quantized, or distilled **GGUF** checkpoint by
+We can then add an original, quantized, or distilled **GGUF** checkpoint by
 placing it under `models-cache/` and adding a separate `local-docker` alias in
 `models.json` with its path, SHA-256, variant, model image, and resource
 settings. The question and grader code need no per-model edits. Other checkpoint
