@@ -96,9 +96,11 @@ Docker grader. Set `GEMINI_API_KEY` in the environment or the project-root
 & '.\.venv\Scripts\python.exe' 'LLM evaluation/run_batch.py' --difficulty easy --limit-per-tier 1 --models gemini38 gemini37
 ```
 
-The `mock` alias is only for pipeline checks and always returns a two-sum
-answer. Neither mock nor these tiny local models should be used as a model
-quality result.
+The `mock` alias is only for pipeline checks. It runs the same Docker path as a
+local model, with a placeholder server that replies with random words in place
+of the model (prepare it with `run_local.py prepare --mock-only`), so its
+answers are never valid code. Neither mock nor these tiny local models should be
+used as a model quality result.
 
 ### CUDA runs on a supported NVIDIA host
 
@@ -132,8 +134,8 @@ Open these files there:
 | `problems/<id>/<model>/*.combined.json` | Docker checks, expected/actual output, and final status. |
 
 `official_tests_passed` means all dataset-supplied cases passed.
-`official_tests_failed` means code executed but failed a case; grading stops at
-that first failure. `invalid_code` means the sandbox rejected the code before
+`official_tests_failed` means code executed but failed a case; every case is
+still run, so all failures are recorded. `invalid_code` means the sandbox rejected the code before
 running tests. `generation_failed` means no usable model text was returned.
 These are terminal outcomes and are skipped when the exact command is repeated.
 Transient API or Docker failures stay retryable. A changed model configuration

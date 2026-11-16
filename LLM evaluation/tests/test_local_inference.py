@@ -32,6 +32,16 @@ class ServerCommandTests(unittest.TestCase):
         self.assertEqual(cuda[cuda.index("--gpus") + 1], "all")
         self.assertEqual(cuda[cuda.index("--n-gpu-layers") + 1], "99")
 
+    def test_mock_model_uses_its_own_image_and_mounts_no_checkpoint(self):
+        settings = self.settings("cpu", 0)
+        settings.mock_model, settings.seed = True, 7
+        command = server_command(settings, "server", "private", None)
+        self.assertNotIn("--mount", command)
+        self.assertNotIn("--publish", command)
+        self.assertEqual(command[command.index("private") - 1], "--network")
+        self.assertEqual(command[command.index("aardvark-mock-model:latest") + 1:][:2], ["--host", "0.0.0.0"])
+        self.assertEqual(command[-1], "7")
+
     @patch("run_local.docker")
     def test_unavailable_gpu_fails_before_model_start(self, invoke_docker):
         invoke_docker.return_value = subprocess.CompletedProcess([], 1, "", "no adapters")
