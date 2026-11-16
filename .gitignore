@@ -5,3 +5,4 @@ __pycache__/
 .env
 /LLM evaluation/dataset-cache/
 /LLM evaluation/runs/
+/LLM evaluation/models-cache/

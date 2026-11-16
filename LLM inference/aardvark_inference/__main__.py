@@ -21,8 +21,10 @@ def strip_code_fences(raw: str) -> str:
     """Simple formatting cleanup ONLY; never run, evaluate or repair the code."""
     stripped = raw.strip()
     lines = stripped.splitlines()
-    if len(lines) >= 3 and lines[0].strip().lower() in {"```python", "```py", "```"} and lines[-1].strip() == "```":
-        return "\n".join(lines[1:-1]).strip() + "\n"
+    if len(lines) >= 3 and lines[0].strip().lower() in {"```python", "```py", "```"}:
+        for index in range(2, len(lines)):
+            if lines[index].strip() == "```":
+                return "\n".join(lines[1:index]).strip() + "\n"
     return stripped + "\n"
 
 
