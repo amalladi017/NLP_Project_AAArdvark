@@ -8,6 +8,7 @@ import hashlib
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 
@@ -19,6 +20,7 @@ TERMINAL = {"official_tests_passed", "official_tests_failed",
 SUMMARY_COLUMNS = (
     "model", "difficulty", "evaluated", "correct", "accuracy",
     "input_tokens", "output_tokens", "generation_seconds", "sandbox_wall_seconds",
+    "pair_wall_seconds",
     "cpu_peak_percent", "gpu_peak_percent", "peak_ram_mb", "peak_vram_mb",
 )
 
@@ -27,6 +29,14 @@ def digest(value: object) -> str:
     encoded = json.dumps(value, sort_keys=True, ensure_ascii=False,
                          separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
+
+
+def file_sha256(path: Path) -> str:
+    value = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            value.update(block)
+    return value.hexdigest()
 
 
 def read_json(path: Path) -> dict | list:
@@ -88,6 +98,8 @@ def aggregate(records: list[dict], model_names: list[str]) -> list[dict]:
                                       if all(record["generation_seconds"] is not None for record in group) else None,
                 "sandbox_wall_seconds": round(sum(record["sandbox_wall_seconds"] for record in group), 4)
                                         if all(record["sandbox_wall_seconds"] is not None for record in group) else None,
+                "pair_wall_seconds": round(sum(record["pair_wall_seconds"] for record in group), 4)
+                                     if all(record.get("pair_wall_seconds") is not None for record in group) else None,
                 "cpu_peak_percent": None, "gpu_peak_percent": None,
                 "peak_ram_mb": None, "peak_vram_mb": None,
             })
@@ -113,7 +125,8 @@ def comparison(records: list[dict], problems: list[dict], model_names: list[str]
 
 
 def make_record(problem: dict, alias: str, model: dict, key: str,
-                report_path: Path | None, process: subprocess.CompletedProcess) -> dict:
+                report_path: Path | None, process: subprocess.CompletedProcess,
+                pair_wall_seconds: float) -> dict:
     report = read_json(report_path) if report_path else {}
     inference = report.get("inference") or {}
     generation = inference.get("generation") or {}
@@ -135,6 +148,7 @@ def make_record(problem: dict, alias: str, model: dict, key: str,
         "input_tokens": generation.get("input_tokens"),
         "output_tokens": generation.get("output_tokens"),
         "generation_seconds": generation.get("latency_seconds"),
+        "pair_wall_seconds": round(pair_wall_seconds, 4),
         "sandbox_wall_seconds": round(sum(check.get("sandbox_wall_seconds", 0)
                                           for check in checks), 4) if checks else None,
         "cpu_peak_percent": None, "gpu_peak_percent": None,
@@ -189,14 +203,30 @@ def main() -> int:
     if args.dry_run:
         return 0
 
+    for name in args.models:
+        model = models[name]
+        if model["backend"] == "local":
+            parser.error(f"{name}: batch evaluation requires local-docker, not host local inference")
+        if model["backend"] == "local-docker":
+            checkpoint = (HERE / model["model_file"]).resolve()
+            if not checkpoint.is_file():
+                parser.error(f"{name}: missing checkpoint {checkpoint}; prepare or provide the model file")
+            if file_sha256(checkpoint) != model["sha256"].lower():
+                parser.error(f"{name}: checkpoint SHA-256 mismatch: {checkpoint}")
+
     from importlib.util import module_from_spec, spec_from_file_location
     prompt_path = ROOT / "LLM inference" / "aardvark_inference" / "prompt.py"
     spec = spec_from_file_location("aardvark_prompt", prompt_path)
     prompt = module_from_spec(spec)
     spec.loader.exec_module(prompt)
-    pipeline_files = [prompt_path, ROOT / "LLM inference" / "aardvark_inference" / "backends.py",
+    pipeline_files = [Path(__file__), prompt_path,
+                      ROOT / "LLM inference" / "aardvark_inference" / "__main__.py",
+                      ROOT / "LLM inference" / "aardvark_inference" / "backends.py",
                       WORKSPACE / "run_combined.py", WORKSPACE / "run_agent.py",
-                      WORKSPACE / "agent" / "agent_loop.py", WORKSPACE / "mcp_server.py"]
+                      WORKSPACE / "agent" / "agent_loop.py", WORKSPACE / "mcp_server.py",
+                      WORKSPACE / "local_inference" / "run_local.py",
+                      WORKSPACE / "local_inference" / "worker.py",
+                      WORKSPACE / "local_inference" / "Dockerfile"]
     pipeline_hash = digest([hashlib.sha256(path.read_bytes()).hexdigest()
                             for path in pipeline_files])
     selection = {
@@ -238,12 +268,27 @@ def main() -> int:
                 "--max-tokens", str(model["max_tokens"]),
                 "--sampling", model["sampling"],
             ]
+            if model["backend"] == "local-docker":
+                command += [
+                    "--model-file", str(HERE / model["model_file"]),
+                    "--model-sha256", model["sha256"],
+                    "--server-image", model["server_image"],
+                    "--context-size", str(model["context_size"]),
+                    "--model-memory", model["model_memory"],
+                    "--model-cpus", str(model["model_cpus"]),
+                    "--accelerator", model.get("accelerator", "cpu"),
+                    "--gpu-devices", model.get("gpu_devices", "all"),
+                    "--gpu-layers", str(model.get("gpu_layers", 0)),
+                ]
             print(f"RUN {problem['id']} {alias}", flush=True)
+            pair_started = time.perf_counter()
             result = subprocess.run(command, cwd=WORKSPACE, capture_output=True,
                                     text=True, encoding="utf-8", errors="replace")
+            pair_wall_seconds = time.perf_counter() - pair_started
             created = sorted(set(output_dir.glob("*.combined.json")) - before)
             report_path = created[-1] if created else None
-            record = make_record(problem, alias, model, key, report_path, result)
+            record = make_record(problem, alias, model, key, report_path, result,
+                                 pair_wall_seconds)
             append_record(journal, record)
             latest[key] = record
             print(f"  {record['status']} ({record['tests_passed']}/{record['tests_run']} "

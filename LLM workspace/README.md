@@ -31,6 +31,13 @@ with example checks. A passing example check is not an official or hidden-test
 grade. Gemini requires `GEMINI_API_KEY` in the environment or a discoverable
 `.env` file.
 
+For local GGUF models in the evaluation pipeline, use `--backend local-docker`.
+`local_inference/run_local.py` starts a private model-server container and an
+inference-worker container, then passes the saved answer into this same MCP
+grader. See `../LLM evaluation/README.md` for checkpoint preparation and batch
+commands. The older `--backend local` single-question path expects a server on
+the host and is not accepted by the batch evaluator.
+
 An LLM solves a programming problem without ever touching a filesystem, a
 shell, or the network — and the whole thing runs inside **one** host container,
 so stopping it is guaranteed total.

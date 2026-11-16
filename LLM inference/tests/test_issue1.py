@@ -26,6 +26,8 @@ class RunnerTests(unittest.TestCase):
 
     def test_clean_fenced_code(self):
         self.assertEqual(strip_code_fences('```python\nprint(1)\n```'), 'print(1)\n')
+        self.assertEqual(strip_code_fences('```python\nprint(1)\n```\nExplanation'),
+                         'print(1)\n')
 
     def test_mock_one_question_and_resume(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,0 +1,7 @@
+*
+!LLM inference/
+!LLM inference/aardvark_inference/
+!LLM inference/aardvark_inference/**
+!LLM workspace/
+!LLM workspace/local_inference/
+!LLM workspace/local_inference/**
