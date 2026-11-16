@@ -8,6 +8,7 @@ import hashlib
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 
@@ -19,6 +20,7 @@ TERMINAL = {"official_tests_passed", "official_tests_failed",
 SUMMARY_COLUMNS = (
     "model", "difficulty", "evaluated", "correct", "accuracy",
     "input_tokens", "output_tokens", "generation_seconds", "sandbox_wall_seconds",
+    "pair_wall_seconds",
     "cpu_peak_percent", "gpu_peak_percent", "peak_ram_mb", "peak_vram_mb",
 )
 
@@ -96,6 +98,8 @@ def aggregate(records: list[dict], model_names: list[str]) -> list[dict]:
                                       if all(record["generation_seconds"] is not None for record in group) else None,
                 "sandbox_wall_seconds": round(sum(record["sandbox_wall_seconds"] for record in group), 4)
                                         if all(record["sandbox_wall_seconds"] is not None for record in group) else None,
+                "pair_wall_seconds": round(sum(record["pair_wall_seconds"] for record in group), 4)
+                                     if all(record.get("pair_wall_seconds") is not None for record in group) else None,
                 "cpu_peak_percent": None, "gpu_peak_percent": None,
                 "peak_ram_mb": None, "peak_vram_mb": None,
             })
@@ -121,7 +125,8 @@ def comparison(records: list[dict], problems: list[dict], model_names: list[str]
 
 
 def make_record(problem: dict, alias: str, model: dict, key: str,
-                report_path: Path | None, process: subprocess.CompletedProcess) -> dict:
+                report_path: Path | None, process: subprocess.CompletedProcess,
+                pair_wall_seconds: float) -> dict:
     report = read_json(report_path) if report_path else {}
     inference = report.get("inference") or {}
     generation = inference.get("generation") or {}
@@ -143,6 +148,7 @@ def make_record(problem: dict, alias: str, model: dict, key: str,
         "input_tokens": generation.get("input_tokens"),
         "output_tokens": generation.get("output_tokens"),
         "generation_seconds": generation.get("latency_seconds"),
+        "pair_wall_seconds": round(pair_wall_seconds, 4),
         "sandbox_wall_seconds": round(sum(check.get("sandbox_wall_seconds", 0)
                                           for check in checks), 4) if checks else None,
         "cpu_peak_percent": None, "gpu_peak_percent": None,
@@ -275,11 +281,14 @@ def main() -> int:
                     "--gpu-layers", str(model.get("gpu_layers", 0)),
                 ]
             print(f"RUN {problem['id']} {alias}", flush=True)
+            pair_started = time.perf_counter()
             result = subprocess.run(command, cwd=WORKSPACE, capture_output=True,
                                     text=True, encoding="utf-8", errors="replace")
+            pair_wall_seconds = time.perf_counter() - pair_started
             created = sorted(set(output_dir.glob("*.combined.json")) - before)
             report_path = created[-1] if created else None
-            record = make_record(problem, alias, model, key, report_path, result)
+            record = make_record(problem, alias, model, key, report_path, result,
+                                 pair_wall_seconds)
             append_record(journal, record)
             latest[key] = record
             print(f"  {record['status']} ({record['tests_passed']}/{record['tests_run']} "

@@ -1,129 +1,175 @@
-# Fixed Codeforces evaluation pilot
+# Run the Codeforces evaluation
 
-This directory is the issue #9 pilot. It evaluates the same six public
-Codeforces problems with two Gemini configurations. It keeps the problem
-statement sent to a model separate from the official tests used locally for
-grading. The model never receives editorials, official tests, or expected
-grading outputs.
+Run these commands in **PowerShell from the repository root**. The batch runner
+gives every selected model the same fixed questions, keeps grading tests out of
+the prompts, runs generated Python in the Docker/MCP sandbox, and saves JSONL
+and CSV results. A wrong model answer is a recorded evaluation outcome; it does
+not mean the experiment failed to run.
 
-## Prepare the question set
+## 1. Prepare this checkout once
 
-From the repository root:
-
-```powershell
-uv run --locked python 'LLM evaluation/prepare_dataset.py'
-```
-
-The checked-in `manifest.json` pins the dataset revision, selection seed,
-question IDs, rating tiers, and hashes of the prompt and test files. The public
-rows are downloaded from the `open-r1/codeforces` `verifiable` test split. This
-pilot selects two problems each at easy (rating <= 1200), medium (1300-1900),
-and hard (>= 2000). Only executable standard-input problems with complete
-official tests, no custom checker, and at most 30 tests are eligible. The
-downloaded question and test files live in ignored `dataset-cache/`.
-
-## Preview and run
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if needed,
+then create the project environment from the lockfile. Activation is optional;
+the commands below call its Python interpreter directly.
 
 ```powershell
-uv run --locked python 'LLM evaluation/run_batch.py' --difficulty easy --dry-run
-uv run --locked python 'LLM evaluation/run_batch.py' --difficulty easy --models gemini38 gemini37
-uv run --locked python 'LLM evaluation/run_batch.py' --difficulty all --models gemini38 gemini37
+uv sync --locked
 ```
 
-`--difficulty` accepts `easy`, `medium`, `hard`, or `all`. For a shorter check,
-add `--limit-per-tier 1`. `--models` takes aliases from `models.json`. The
-`mock` alias is only for plumbing checks; it always generates a two-sum answer.
-The two Gemini entries use the same prompt version, maximum output budget, and
-model-default sampling request. Model defaults may still differ. Gemini needs
-`GEMINI_API_KEY` in the environment or a discoverable `.env` file.
+Start Docker Desktop in Linux-container mode, then build Alex's three grader
+images (sandbox, MCP server, agent):
 
-## Local Docker smoke model
+```powershell
+docker info
+& '.\.venv\Scripts\python.exe' 'LLM workspace/run_agent.py' build
+```
 
-`smollm_smoke` (135M parameters) and `qwen_coder_05b_smoke` (0.5B) are small
-models used to check the local path, not to measure coding quality. Prepare a
-checksum-pinned GGUF checkpoint and the Docker images once, while internet
-access is available on the host:
+Prepare the six-question dataset cache if this checkout does not already have
+it. This needs internet access on the host and writes separate problem and test
+files under ignored `LLM evaluation/dataset-cache/`.
+
+```powershell
+& '.\.venv\Scripts\python.exe' 'LLM evaluation/prepare_dataset.py'
+& '.\.venv\Scripts\python.exe' 'LLM evaluation/run_batch.py' --difficulty all --dry-run
+```
+
+The checked-in `manifest.json` records the selected IDs, rating tiers, source
+revision, and hashes of all twelve cached files. `prepare_dataset.py` stops if
+the upstream dataset revision has changed; do not silently replace this fixed
+question set. A dry run verifies the local cache hashes without starting Docker
+or calling a model. If preparation reports a changed revision, the dataset
+selection needs an explicit refresh before a new checkout can run this pilot.
+
+## 2. Prepare a local model once
+
+For the small CPU smoke test, download the pinned Qwen Coder 0.5B GGUF and
+prepare the llama.cpp model-server image plus our inference-worker image:
 
 ```powershell
 & '.\.venv\Scripts\python.exe' 'LLM evaluation/prepare_local_model.py' --model qwen_coder_05b_smoke
 & '.\.venv\Scripts\python.exe' 'LLM workspace/local_inference/run_local.py' prepare
 ```
 
-Then run one question through local inference and the existing Docker grader:
+The checkpoint lives in ignored `LLM evaluation/models-cache/` and is checked
+against the SHA-256 in `models.json`. The server image is pinned by digest.
+Preparation downloads and builds once; Docker images and checkpoints are reused
+between questions. Rerun `run_local.py prepare` if inference source changes,
+because the worker refuses to run from a stale image.
+
+To compare two tiny local configurations, also download the 135M SmolLM2
+checkpoint:
+
+```powershell
+& '.\.venv\Scripts\python.exe' 'LLM evaluation/prepare_local_model.py' --model smollm_smoke
+```
+
+## 3. Run a smoke question, then the batch
+
+Start with one easy question to confirm generation, Docker execution, result
+writing, and cleanup. The tiny model may give a wrong answer; check whether it
+reached `official_tests_failed` or `official_tests_passed` in the result.
 
 ```powershell
 & '.\.venv\Scripts\python.exe' 'LLM evaluation/run_batch.py' --difficulty easy --limit-per-tier 1 --models qwen_coder_05b_smoke
 ```
 
-To compare both tiny local configurations on that same question, prepare both
-checkpoints and pass `--models smollm_smoke qwen_coder_05b_smoke`. Each model gets
-its own fresh inference containers and the same grading tests.
+Run the fixed six-question set with both small local configurations when both
+checkpoints are ready:
 
-The checkpoint is stored under ignored `models-cache/`. The llama.cpp server
-image is pinned by digest in the model configuration. At run time, the model
-server and inference worker run in Docker containers on a private `--internal`
-network with no published ports. The checkpoint is mounted read-only. Neither
-container has internet access, and both are removed after generation. The
-generated code then follows the same precomputed-answer Docker/MCP grading path
-as Gemini. Docker images and the downloaded checkpoint remain cached so the
-next question does not need another download. The worker image records a source
-fingerprint; if inference code changes, rerun `run_local.py prepare` before the
-next local evaluation.
+```powershell
+& '.\.venv\Scripts\python.exe' 'LLM evaluation/run_batch.py' --difficulty all --models smollm_smoke qwen_coder_05b_smoke
+```
 
-For Ahmed's GGUF checkpoints, add another entry in `models.json` with backend
-`local-docker`, the checkpoint path under `models-cache/`, its SHA-256, variant,
-and model server settings. The batch runner uses the same question and grader
-code. A pilot run of the 0.5B model reached the sandbox's `run_code` and failed
-the first supplied test; this verifies the full path, not model quality. The
-tested path uses CPU inference. Alex's resource metrics remain separate
-follow-up work.
+`--difficulty` accepts `easy`, `medium`, `hard`, or `all`; `--limit-per-tier 1`
+keeps a pilot short. `--models` accepts aliases from `models.json`. Each selected
+question/model pair gets its own fresh inference containers and a fresh grading
+cluster. The batch command returns success when all pairs have recorded terminal
+outcomes, even if some generated solutions are wrong.
 
-### CUDA inference on an NVIDIA host
+### Gemini API runs
 
-`qwen_coder_05b_cuda_smoke` uses the same GGUF checkpoint but selects the
-official llama.cpp CUDA server image, requests Docker `--gpus all`, and offloads
-up to 99 model layers. Prepare the CUDA server image on a host whose Docker
-engine can expose an NVIDIA GPU, then select the CUDA alias:
+Gemini generates through its external API; its generated code follows the same
+Docker grader. Set `GEMINI_API_KEY` in the environment or the project-root
+`.env`, then run:
+
+```powershell
+& '.\.venv\Scripts\python.exe' 'LLM evaluation/run_batch.py' --difficulty easy --limit-per-tier 1 --models gemini38 gemini37
+```
+
+The `mock` alias is only for pipeline checks and always returns a two-sum
+answer. Neither mock nor these tiny local models should be used as a model
+quality result.
+
+### CUDA runs on a supported NVIDIA host
+
+The CUDA smoke alias uses the same Qwen GGUF, a pinned llama.cpp CUDA image,
+Docker `--gpus all`, and up to 99 GPU layers. Prepare that image, then run:
 
 ```powershell
 & '.\.venv\Scripts\python.exe' 'LLM workspace/local_inference/run_local.py' prepare --server-image ghcr.io/ggml-org/llama.cpp@sha256:22bd49f4cf68236a63c5a187d7d1867ffb08472611ddfbf0392b6842a1b30d44
 & '.\.venv\Scripts\python.exe' 'LLM evaluation/run_batch.py' --difficulty easy --limit-per-tier 1 --models qwen_coder_05b_cuda_smoke
 ```
 
-The model and inference worker still use the private internal Docker network.
-Only the model-server container receives GPU access; generated code remains in
-Alex's separate execution sandbox. There is no silent CPU fallback for the CUDA
-configuration. This machine's Intel Iris Xe GPU cannot validate the NVIDIA
-CUDA run, so the CUDA alias is a configured path awaiting a supported host. The
-CUDA image is pinned by digest in the example configuration.
+Docker must expose an NVIDIA GPU to the container. The preflight stops clearly
+if it cannot; it does not silently switch to CPU. This machine reports no
+NVIDIA adapter in Docker, so the CUDA path has not been run end to end here.
+GPU access applies to the model-server container only; generated code is still
+executed in Alex's separate sandbox.
 
-If `uv` is not installed yet, the existing project environment can run the
-scripts directly on Windows:
+## 4. Read the results and resume
 
-```powershell
-& '.\.venv\Scripts\python.exe' 'LLM evaluation/run_batch.py' --difficulty easy --dry-run
-```
+The command prints its ignored `LLM evaluation/runs/<selection-id>/` directory.
+Open these files there:
 
-The command writes to ignored `runs/<selection-id>/`:
+| File | Use |
+| --- | --- |
+| `selection.json` | Exact questions, models, settings, prompt version, and code fingerprint. |
+| `manifest.json` | Copy of the fixed source manifest for this run. |
+| `results.jsonl` | One compact record per attempted question/model pair. |
+| `summary.csv` | Accuracy, available tokens, generation time, sandbox time, and total pair time by model and tier. |
+| `comparisons.csv` | Side-by-side status for each question and model. |
+| `problems/<id>/<model>/*.inference.json` | Exact prompt, raw response, and extracted Python. |
+| `problems/<id>/<model>/*.combined.json` | Docker checks, expected/actual output, and final status. |
 
-```text
-selection.json       pinned run settings and code fingerprint
-manifest.json        the selected source manifest
-results.jsonl        one compact record per attempted problem/model pair
-summary.csv          accuracy, token totals, and timings by model and tier
-comparisons.csv      side-by-side outcomes for every selected question
-problems/<id>/<model>/*.inference.json
-problems/<id>/<model>/*.combined.json
-```
+`official_tests_passed` means all dataset-supplied cases passed.
+`official_tests_failed` means code executed but failed a case; grading stops at
+that first failure. `invalid_code` means the sandbox rejected the code before
+running tests. `generation_failed` means no usable model text was returned.
+These are terminal outcomes and are skipped when the exact command is repeated.
+Transient API or Docker failures stay retryable. A changed model configuration
+or relevant pipeline code creates a new selection ID instead of reusing older
+results.
 
-Running the same command again skips pairs that reached an evaluation outcome,
-including wrong answers and invalid code. Transient API or container failures
-remain retryable. A failed generation is counted as unsolved when the model
-returns no text under the configured output budget. Missing token or resource
-values remain empty in CSV. Alex owns resource metric collection; its future
-values can be joined into these records without replacing the dataset runner.
+`pair_wall_seconds` measures the whole question/model subprocess, including
+model startup, generation, grader startup, checks, and cleanup.
+`generation_seconds` is model-request latency and `sandbox_wall_seconds` sums
+grading tool-call times. The difference is **not** just Docker creation time;
+it includes model loading, services starting, and other orchestration work.
+CPU/GPU/RAM/VRAM resource fields remain empty until Alex's metrics are added.
 
-Scores here use the dataset's complete official tests for the selected
-problems. They are a small pilot, not a broad estimate of model quality. The
-separate generated-test files and custom-checker problems are outside this
-first phase.
+On this Windows/Docker host, one Qwen Coder 0.5B CPU question took 48.2 seconds
+end to end: 8.6 seconds of generation and 1.4 seconds in its one sandbox check.
+The remaining 38.2 seconds spans startup, model loading, grader setup, and
+cleanup. This is a single smoke run, not a fixed cost per question; passing
+solutions run more supplied tests, and larger checkpoints can take longer to
+load. Reusing the model server across questions could reduce repeated loading,
+but the current design deliberately starts and removes it for each pair.
+
+## Container lifecycle and model handoff
+
+For a local model, a GGUF file is mounted read-only into a model-server
+container. It and the inference-worker container communicate on a private
+`--internal` Docker network with no published port or internet route. Both are
+removed after generation. The saved code is then handed to the Docker/MCP
+grader, which creates a fresh sandbox for each `run_code` call and removes its
+outer cluster at the end of the question. Images, checkpoints, run reports, and
+the grader's results volume are retained. This isolation has startup cost, but
+the costly downloads and image builds are not repeated per question.
+
+Ahmed can add an original, quantized, or distilled **GGUF** checkpoint by
+placing it under `models-cache/` and adding a separate `local-docker` alias in
+`models.json` with its path, SHA-256, variant, model image, and resource
+settings. The question and grader code need no per-model edits. Other checkpoint
+formats are not supported yet. Scores use only the selected dataset-supplied
+tests; this six-question pilot is not a broad quality estimate or a Codeforces
+online-judge submission.
