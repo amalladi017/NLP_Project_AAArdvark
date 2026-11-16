@@ -47,6 +47,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-tokens", type=int, default=1024)
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--sampling", choices=("auto", "model-default"), default="auto",
+                    help="model-default omits temperature and seed for Gemini")
     ap.add_argument("--timeout-seconds", type=float, default=120.0)
     ap.add_argument("--resume", action="store_true", help="Skip a successful identical saved result")
     args = ap.parse_args(argv)
@@ -62,7 +64,9 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         ap.error(f"Invalid input problem: {exc}")
     model = {"id": args.model, "variant": args.variant, "checkpoint": args.checkpoint, "backend": args.backend}
-    if args.backend == "gemini" and args.model == "gemini-3.8-flash":
+    if args.sampling == "model-default" and args.backend != "gemini":
+        ap.error("model-default sampling is supported only by the Gemini backend")
+    if args.backend == "gemini" and (args.sampling == "model-default" or args.model == "gemini-3.8-flash"):
         generation_config = {"max_tokens": args.max_tokens, "sampling": "model-default"}
     else:
         generation_config = {
@@ -115,9 +119,9 @@ def main(argv: list[str] | None = None) -> int:
                 user_prompt=user_prompt,
                 model=args.model,
                 max_tokens=args.max_tokens,
-                temperature=args.temperature,
+                temperature=None if args.sampling == "model-default" else args.temperature,
                 timeout_seconds=args.timeout_seconds,
-                seed=args.seed,
+                seed=None if args.sampling == "model-default" else args.seed,
             )
         else:
             generated = local_chat_generate(

@@ -479,7 +479,8 @@ def cmd_solve(ns: argparse.Namespace) -> int:
         code = (result.get("generation") or {}).get("generated_code")
         if not isinstance(code, str) or not code.strip():
             sys.exit("error: inference result has no generated code")
-        examples = question.get("examples") or []
+        examples = (json.loads(Path(ns.evaluation_tests).read_text(encoding="utf-8"))
+                    if ns.evaluation_tests else question.get("examples") or [])
         if not isinstance(examples, list) or any(
             not isinstance(item, dict) or
             not isinstance(item.get("input"), str) or
@@ -487,7 +488,8 @@ def cmd_solve(ns: argparse.Namespace) -> int:
         ):
             sys.exit("error: problem examples must have string input and output")
         inference_payload = json.dumps({
-            "code": code, "examples": examples, "fingerprint": result["fingerprint"]
+            "code": code, "examples": examples, "fingerprint": result["fingerprint"],
+            "test_kind": "official_test" if ns.evaluation_tests else "example",
         }, ensure_ascii=True)
 
     started = time.monotonic()
@@ -644,6 +646,11 @@ def cmd_status(_: argparse.Namespace) -> int:
 
 # --------------------------------------------------------------------------
 def main() -> int:
+    # Docker output can contain Unicode problem text that a Windows legacy
+    # console encoding cannot print. Keep the streamed JSON/log intact.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Aardvark sandboxed agent orchestrator")
     sub = ap.add_subparsers(dest="command", required=True)
 
@@ -656,6 +663,7 @@ def main() -> int:
     p.add_argument("--problem", required=True, help="problem JSON file")
     p.add_argument("--backend", choices=("mock", "gemini", "precomputed"), default="mock")
     p.add_argument("--inference-result", help="completed aardvark_inference JSON for precomputed backend")
+    p.add_argument("--evaluation-tests", help="local test cases for the precomputed backend; never sent to the model")
     p.add_argument("--model", default="gemini-2.5-flash")
     p.add_argument("--max-turns", type=int, default=20)
     p.add_argument("--reset", action="store_true", help="clear state/ first")

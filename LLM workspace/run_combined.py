@@ -48,6 +48,11 @@ def main() -> int:
     parser.add_argument("--variant", default="baseline")
     parser.add_argument("--checkpoint", default="unspecified")
     parser.add_argument("--base-url", default="http://127.0.0.1:8080/v1")
+    parser.add_argument("--max-tokens", type=int, default=1024)
+    parser.add_argument("--sampling", choices=("auto", "model-default"), default="auto")
+    parser.add_argument("--tests", type=Path,
+                        help="JSON list of grading cases kept separate from the model prompt")
+    parser.add_argument("--output-dir", type=Path, default=RESULTS_DIR)
     args = parser.parse_args()
     model = args.model or {
         "mock": "mock",
@@ -59,10 +64,14 @@ def main() -> int:
     if not problem.is_file():
         parser.error(f"problem file not found: {problem}")
     question = json.loads(problem.read_text(encoding="utf-8-sig"))
+    tests = args.tests.resolve() if args.tests else None
+    if tests and not tests.is_file():
+        parser.error(f"test file not found: {tests}")
     slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", str(question.get("id", "problem"))).strip("-")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    prefix = RESULTS_DIR / f"{stamp}-{slug}"
+    output_dir = args.output_dir.resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    prefix = output_dir / f"{stamp}-{slug}"
     inference_path = prefix.with_suffix(".inference.json")
     report_path = prefix.with_suffix(".combined.json")
 
@@ -70,7 +79,8 @@ def main() -> int:
         sys.executable, "-m", "aardvark_inference", "--input", str(problem),
         "--output", str(inference_path), "--backend", args.backend,
         "--model", model, "--variant", args.variant,
-        "--checkpoint", args.checkpoint,
+        "--checkpoint", args.checkpoint, "--max-tokens", str(args.max_tokens),
+        "--sampling", args.sampling,
     ]
     if args.backend == "local":
         inference_command += ["--base-url", args.base_url]
@@ -91,6 +101,8 @@ def main() -> int:
             "--backend", "precomputed", "--model", model,
             "--inference-result", str(inference_path), "--reset", "--quiet",
         ]
+        if tests:
+            command += ["--evaluation-tests", str(tests)]
         agent_run = subprocess.run(command, cwd=HERE, capture_output=True,
                                    text=True, encoding="utf-8", errors="replace")
         display(agent_run.stdout)
@@ -104,10 +116,16 @@ def main() -> int:
     passed = bool(inference_run.returncode == 0 and agent_run is not None
                   and agent_run.returncode == 0 and summary
                   and summary.get("submitted") and submission)
+    kind = "official_tests" if tests else "examples"
+    wrong_answer = bool(summary and any(not check.get("passed")
+                                        for check in summary.get("checks", [])))
+    status = (f"{kind}_passed" if passed else
+              f"{kind}_failed" if wrong_answer else "failed")
     report = {
         "schema_version": "aardvark-combined-v1",
-        "status": "examples_passed" if passed else "failed",
+        "status": status,
         "problem_id": question.get("id"),
+        "test_kind": kind,
         "inference_result_path": str(inference_path),
         "inference": inference,
         "agent_exit_code": agent_run.returncode if agent_run else None,
