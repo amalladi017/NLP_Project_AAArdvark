@@ -52,6 +52,37 @@ def prepare(server_image: str) -> None:
     print(f"Prepared {server_image} and {WORKER_IMAGE}")
 
 
+def server_command(args: argparse.Namespace, server: str, network: str,
+                   checkpoint: Path) -> list[str]:
+    command = [
+        "run", "--detach", "--rm", "--name", server,
+        "--network", network, "--network-alias", "aardvark-model",
+        "--mount", f"type=bind,source={checkpoint},target=/models/checkpoint.gguf,readonly",
+        "--read-only", "--tmpfs", "/tmp:rw,noexec,nosuid,size=64m",
+        "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+        "--pids-limit", "256", "--memory", args.model_memory,
+        "--cpus", str(args.model_cpus),
+    ]
+    if args.accelerator == "cuda":
+        command += ["--gpus", args.gpu_devices]
+    command += [
+        args.server_image, "--model", "/models/checkpoint.gguf",
+        "--host", "0.0.0.0", "--port", "8080",
+        "--ctx-size", str(args.context_size), "--threads", str(args.threads),
+        "--n-gpu-layers", str(args.gpu_layers if args.accelerator == "cuda" else 0),
+    ]
+    return command
+
+
+def require_cuda_devices(devices: str) -> None:
+    probe = docker("run", "--rm", "--gpus", devices, "--network", "none",
+                   "--entrypoint", "python3", WORKER_IMAGE, "-c", "print('ok')",
+                   check=False)
+    if probe.returncode:
+        raise RuntimeError("Docker cannot expose an NVIDIA GPU: "
+                           + probe.stderr.strip()[-1200:])
+
+
 def run(args: argparse.Namespace) -> int:
     checkpoint = args.model_file.resolve()
     problem = args.input.resolve()
@@ -62,12 +93,16 @@ def run(args: argparse.Namespace) -> int:
         raise ValueError("output must be a new path distinct from the problem")
     if file_sha256(checkpoint) != args.sha256.lower():
         raise ValueError("model checkpoint SHA-256 does not match configuration")
-    for image in (args.server_image, WORKER_IMAGE):
-        docker("image", "inspect", image)
+    if args.accelerator == "cuda" and (args.gpu_layers <= 0 or not args.gpu_devices):
+        raise ValueError("CUDA requires positive --gpu-layers and --gpu-devices")
+    docker("image", "inspect", WORKER_IMAGE)
     image_info = json.loads(docker("image", "inspect", WORKER_IMAGE).stdout)[0]
     built_from = (image_info.get("Config", {}).get("Labels") or {}).get(SOURCE_LABEL)
     if built_from != worker_source_sha256():
         raise ValueError("local worker image is stale; run run_local.py prepare")
+    if args.accelerator == "cuda":
+        require_cuda_devices(args.gpu_devices)
+    docker("image", "inspect", args.server_image)
     output.parent.mkdir(parents=True, exist_ok=True)
 
     suffix = uuid.uuid4().hex[:12]
@@ -75,19 +110,7 @@ def run(args: argparse.Namespace) -> int:
     server = "aardvark-model-" + suffix
     docker("network", "create", "--internal", network)
     try:
-        docker(
-            "run", "--detach", "--rm", "--name", server,
-            "--network", network, "--network-alias", "aardvark-model",
-            "--mount", f"type=bind,source={checkpoint},target=/models/checkpoint.gguf,readonly",
-            "--read-only", "--tmpfs", "/tmp:rw,noexec,nosuid,size=64m",
-            "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
-            "--pids-limit", "256", "--memory", args.model_memory,
-            "--cpus", str(args.model_cpus),
-            args.server_image, "--model", "/models/checkpoint.gguf",
-            "--host", "0.0.0.0", "--port", "8080",
-            "--ctx-size", str(args.context_size), "--threads", str(args.threads),
-            "--n-gpu-layers", "0",
-        )
+        docker(*server_command(args, server, network, checkpoint))
         command = [
             "run", "--rm", "--network", network,
             "--mount", f"type=bind,source={problem},target=/input/problem.json,readonly",
@@ -137,6 +160,9 @@ def main() -> int:
     launch.add_argument("--threads", type=int, default=2)
     launch.add_argument("--model-memory", default="2g")
     launch.add_argument("--model-cpus", type=float, default=2.0)
+    launch.add_argument("--accelerator", choices=("cpu", "cuda"), default="cpu")
+    launch.add_argument("--gpu-devices", default="all")
+    launch.add_argument("--gpu-layers", type=int, default=0)
     args = parser.parse_args()
     try:
         if args.command == "prepare":

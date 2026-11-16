@@ -270,6 +270,9 @@ def main() -> int:
                     "--context-size", str(model["context_size"]),
                     "--model-memory", model["model_memory"],
                     "--model-cpus", str(model["model_cpus"]),
+                    "--accelerator", model.get("accelerator", "cpu"),
+                    "--gpu-devices", model.get("gpu_devices", "all"),
+                    "--gpu-layers", str(model.get("gpu_layers", 0)),
                 ]
             print(f"RUN {problem['id']} {alias}", flush=True)
             result = subprocess.run(command, cwd=WORKSPACE, capture_output=True,

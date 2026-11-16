@@ -54,6 +54,9 @@ def main() -> int:
     parser.add_argument("--context-size", type=int, default=4096)
     parser.add_argument("--model-memory", default="2g")
     parser.add_argument("--model-cpus", type=float, default=2.0)
+    parser.add_argument("--accelerator", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--gpu-devices", default="all")
+    parser.add_argument("--gpu-layers", type=int, default=0)
     parser.add_argument("--max-tokens", type=int, default=1024)
     parser.add_argument("--sampling", choices=("auto", "model-default"), default="auto")
     parser.add_argument("--tests", type=Path,
@@ -96,6 +99,9 @@ def main() -> int:
             "--context-size", str(args.context_size),
             "--model-memory", args.model_memory,
             "--model-cpus", str(args.model_cpus),
+            "--accelerator", args.accelerator,
+            "--gpu-devices", args.gpu_devices,
+            "--gpu-layers", str(args.gpu_layers),
         ]
     else:
         inference_command = [

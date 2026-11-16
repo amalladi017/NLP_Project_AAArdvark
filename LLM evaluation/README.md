@@ -75,8 +75,27 @@ For Ahmed's GGUF checkpoints, add another entry in `models.json` with backend
 and model server settings. The batch runner uses the same question and grader
 code. A pilot run of the 0.5B model reached the sandbox's `run_code` and failed
 the first supplied test; this verifies the full path, not model quality. The
-current runner uses CPU inference; GPU wiring and Alex's resource metrics are
-separate follow-up work.
+tested path uses CPU inference. Alex's resource metrics remain separate
+follow-up work.
+
+### CUDA inference on an NVIDIA host
+
+`qwen_coder_05b_cuda_smoke` uses the same GGUF checkpoint but selects the
+official llama.cpp CUDA server image, requests Docker `--gpus all`, and offloads
+up to 99 model layers. Prepare the CUDA server image on a host whose Docker
+engine can expose an NVIDIA GPU, then select the CUDA alias:
+
+```powershell
+& '.\.venv\Scripts\python.exe' 'LLM workspace/local_inference/run_local.py' prepare --server-image ghcr.io/ggml-org/llama.cpp@sha256:22bd49f4cf68236a63c5a187d7d1867ffb08472611ddfbf0392b6842a1b30d44
+& '.\.venv\Scripts\python.exe' 'LLM evaluation/run_batch.py' --difficulty easy --limit-per-tier 1 --models qwen_coder_05b_cuda_smoke
+```
+
+The model and inference worker still use the private internal Docker network.
+Only the model-server container receives GPU access; generated code remains in
+Alex's separate execution sandbox. There is no silent CPU fallback for the CUDA
+configuration. This machine's Intel Iris Xe GPU cannot validate the NVIDIA
+CUDA run, so the CUDA alias is a configured path awaiting a supported host. The
+CUDA image is pinned by digest in the example configuration.
 
 If `uv` is not installed yet, the existing project environment can run the
 scripts directly on Windows:
