@@ -72,7 +72,7 @@ def local_chat_generate(
 
 def gemini_chat_generate(
     *, system_prompt: str, user_prompt: str, model: str,
-    max_tokens: int, temperature: float, timeout_seconds: float,
+    max_tokens: int, temperature: float | None, timeout_seconds: float,
     seed: int | None,
 ) -> dict:
     """Send ONE coding problem to Gemini; no conversation history or tools."""
@@ -97,7 +97,7 @@ def gemini_chat_generate(
         api_key=api_key,
         http_options=types.HttpOptions(timeout=int(timeout_seconds * 1000)),
     )
-    if model == "gemini-3.8-flash":
+    if model == "gemini-3.8-flash" or temperature is None:
         config = types.GenerateContentConfig(
             system_instruction=system_prompt,
             max_output_tokens=max_tokens,
@@ -121,7 +121,14 @@ def gemini_chat_generate(
 
     content = response.text
     if not isinstance(content, str) or not content.strip():
-        raise ValueError("Gemini returned no text. Check model limits and finish reason.")
+        candidates = response.candidates or []
+        finish = candidates[0].finish_reason if candidates else None
+        usage = response.usage_metadata
+        raise ValueError(
+            "Gemini returned no text "
+            f"(finish_reason={getattr(finish, 'name', finish)}, "
+            f"output_tokens={usage.candidates_token_count if usage else None})."
+        )
 
     usage = response.usage_metadata
     candidates = response.candidates or []

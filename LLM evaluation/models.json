@@ -1,0 +1,29 @@
+{
+  "schema_version": "aardvark-model-config-v1",
+  "models": {
+    "mock": {
+      "backend": "mock",
+      "id": "mock",
+      "variant": "smoke",
+      "checkpoint": "scripted-two-sum",
+      "max_tokens": 1024,
+      "sampling": "auto"
+    },
+    "gemini38": {
+      "backend": "gemini",
+      "id": "gemini-3.8-flash",
+      "variant": "baseline",
+      "checkpoint": "gemini-3.8-flash",
+      "max_tokens": 8192,
+      "sampling": "model-default"
+    },
+    "gemini37": {
+      "backend": "gemini",
+      "id": "gemini-3.7-flash",
+      "variant": "baseline",
+      "checkpoint": "gemini-3.7-flash",
+      "max_tokens": 8192,
+      "sampling": "model-default"
+    }
+  }
+}
