@@ -3,3 +3,5 @@
 __pycache__/
 *.pyc
 .env
+/LLM evaluation/dataset-cache/
+/LLM evaluation/runs/

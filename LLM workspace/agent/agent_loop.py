@@ -18,6 +18,7 @@ import asyncio
 import json
 import os
 import sys
+import time
 
 from mcp import Client
 
@@ -327,6 +328,7 @@ async def run_precomputed(session: Client, tools: list, *, monitor: Monitor, **_
     payload = json.loads(os.environ["AARDVARK_INFERENCE_PAYLOAD"])
     code = payload["code"]
     examples = payload["examples"]
+    test_kind = payload.get("test_kind", "example")
     trace: list[dict] = []
 
     async def call(name: str, arguments: dict | None = None) -> str:
@@ -353,21 +355,24 @@ async def run_precomputed(session: Client, tools: list, *, monitor: Monitor, **_
 
     checks = []
     for number, example in enumerate(examples, 1):
+        started = time.perf_counter()
         result = await call("run_code", {"stdin": example["input"]})
+        wall_seconds = round(time.perf_counter() - started, 6)
         marker = "\n\nstdout:\n"
         output = result.split(marker, 1)[1].split("\n\nstderr:\n", 1)[0] if marker in result else ""
         passed = (result.startswith("exit_code: 0\n")
                   and output.split() == example["output"].split())
-        checks.append({"example": number, "passed": passed,
-                       "expected": example["output"], "actual": output})
+        checks.append({"test": number, "kind": test_kind, "passed": passed,
+                       "expected": example["output"], "actual": output,
+                       "sandbox_wall_seconds": wall_seconds})
         if not passed:
-            return {"submitted": False, "reason": f"example {number} failed",
+            return {"submitted": False, "reason": f"{test_kind} {number} failed",
                     "checks": checks, "trace": trace,
                     "turns": len(trace), "tool_calls": len(trace)}
 
     confirmed = await call("submit_answer", {
         "reasoning": f"Inference result {payload['fingerprint'][:12]} passed "
-                     f"{len(examples)} provided example(s)."
+                     f"{len(examples)} provided {test_kind}(s)."
     })
     stored = "Stored as submissions row " in confirmed
     return {"submitted": stored, "reason": None if stored else confirmed,
