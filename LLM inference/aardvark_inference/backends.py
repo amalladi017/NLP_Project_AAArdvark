@@ -23,10 +23,14 @@ def local_chat_generate(
     seed: int | None,
 ) -> dict:
     parsed = urlparse(base_url)
-    # A container with --network none can reach its OWN localhost server,
-    # but cannot reach a service running on its host machine.
-    if parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}:
-        raise ValueError("Issue #1 supports a local HTTP server only (localhost/127.0.0.1)")
+    import os
+
+    private_model = (parsed.hostname == "aardvark-model"
+                     and os.getenv("AARDVARK_CONTAINERIZED_LOCAL") == "1"
+                     and parsed.port == 8080)
+    if parsed.scheme != "http" or (parsed.hostname not in {"127.0.0.1", "localhost", "::1"}
+                                   and not private_model):
+        raise ValueError("Local inference requires loopback or the private Docker model server")
     if parsed.username or parsed.password or parsed.query or parsed.fragment:
         raise ValueError("Invalid local server base URL")
     endpoint = base_url.rstrip("/") + "/chat/completions"

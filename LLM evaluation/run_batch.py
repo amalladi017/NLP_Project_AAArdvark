@@ -29,6 +29,14 @@ def digest(value: object) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
+def file_sha256(path: Path) -> str:
+    value = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            value.update(block)
+    return value.hexdigest()
+
+
 def read_json(path: Path) -> dict | list:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -189,14 +197,30 @@ def main() -> int:
     if args.dry_run:
         return 0
 
+    for name in args.models:
+        model = models[name]
+        if model["backend"] == "local":
+            parser.error(f"{name}: batch evaluation requires local-docker, not host local inference")
+        if model["backend"] == "local-docker":
+            checkpoint = (HERE / model["model_file"]).resolve()
+            if not checkpoint.is_file():
+                parser.error(f"{name}: missing checkpoint {checkpoint}; prepare or provide the model file")
+            if file_sha256(checkpoint) != model["sha256"].lower():
+                parser.error(f"{name}: checkpoint SHA-256 mismatch: {checkpoint}")
+
     from importlib.util import module_from_spec, spec_from_file_location
     prompt_path = ROOT / "LLM inference" / "aardvark_inference" / "prompt.py"
     spec = spec_from_file_location("aardvark_prompt", prompt_path)
     prompt = module_from_spec(spec)
     spec.loader.exec_module(prompt)
-    pipeline_files = [prompt_path, ROOT / "LLM inference" / "aardvark_inference" / "backends.py",
+    pipeline_files = [Path(__file__), prompt_path,
+                      ROOT / "LLM inference" / "aardvark_inference" / "__main__.py",
+                      ROOT / "LLM inference" / "aardvark_inference" / "backends.py",
                       WORKSPACE / "run_combined.py", WORKSPACE / "run_agent.py",
-                      WORKSPACE / "agent" / "agent_loop.py", WORKSPACE / "mcp_server.py"]
+                      WORKSPACE / "agent" / "agent_loop.py", WORKSPACE / "mcp_server.py",
+                      WORKSPACE / "local_inference" / "run_local.py",
+                      WORKSPACE / "local_inference" / "worker.py",
+                      WORKSPACE / "local_inference" / "Dockerfile"]
     pipeline_hash = digest([hashlib.sha256(path.read_bytes()).hexdigest()
                             for path in pipeline_files])
     selection = {
@@ -238,6 +262,15 @@ def main() -> int:
                 "--max-tokens", str(model["max_tokens"]),
                 "--sampling", model["sampling"],
             ]
+            if model["backend"] == "local-docker":
+                command += [
+                    "--model-file", str(HERE / model["model_file"]),
+                    "--model-sha256", model["sha256"],
+                    "--server-image", model["server_image"],
+                    "--context-size", str(model["context_size"]),
+                    "--model-memory", model["model_memory"],
+                    "--model-cpus", str(model["model_cpus"]),
+                ]
             print(f"RUN {problem['id']} {alias}", flush=True)
             result = subprocess.run(command, cwd=WORKSPACE, capture_output=True,
                                     text=True, encoding="utf-8", errors="replace")

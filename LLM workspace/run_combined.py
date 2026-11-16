@@ -43,11 +43,17 @@ def agent_summary(output: str) -> dict | None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--problem", required=True, type=Path)
-    parser.add_argument("--backend", choices=("mock", "gemini", "local"), default="mock")
+    parser.add_argument("--backend", choices=("mock", "gemini", "local", "local-docker"), default="mock")
     parser.add_argument("--model")
     parser.add_argument("--variant", default="baseline")
     parser.add_argument("--checkpoint", default="unspecified")
     parser.add_argument("--base-url", default="http://127.0.0.1:8080/v1")
+    parser.add_argument("--model-file", type=Path, help="GGUF checkpoint for local-docker")
+    parser.add_argument("--model-sha256", help="expected GGUF SHA-256")
+    parser.add_argument("--server-image", default="ghcr.io/ggml-org/llama.cpp@sha256:89fe93c2ef53ea2d09ca9f53db8878a8f57bb6b143eb63c76a9c218fb583b392")
+    parser.add_argument("--context-size", type=int, default=4096)
+    parser.add_argument("--model-memory", default="2g")
+    parser.add_argument("--model-cpus", type=float, default=2.0)
     parser.add_argument("--max-tokens", type=int, default=1024)
     parser.add_argument("--sampling", choices=("auto", "model-default"), default="auto")
     parser.add_argument("--tests", type=Path,
@@ -58,6 +64,7 @@ def main() -> int:
         "mock": "mock",
         "gemini": "gemini-3.8-flash",
         "local": "local-coding-model",
+        "local-docker": "local-coding-model",
     }[args.backend]
 
     problem = args.problem.resolve()
@@ -75,13 +82,29 @@ def main() -> int:
     inference_path = prefix.with_suffix(".inference.json")
     report_path = prefix.with_suffix(".combined.json")
 
-    inference_command = [
-        sys.executable, "-m", "aardvark_inference", "--input", str(problem),
-        "--output", str(inference_path), "--backend", args.backend,
-        "--model", model, "--variant", args.variant,
-        "--checkpoint", args.checkpoint, "--max-tokens", str(args.max_tokens),
-        "--sampling", args.sampling,
-    ]
+    if args.backend == "local-docker":
+        if not args.model_file or not args.model_sha256 or args.sampling != "auto":
+            parser.error("local-docker requires --model-file, --model-sha256, and auto sampling")
+        inference_command = [
+            sys.executable, str(HERE / "local_inference" / "run_local.py"), "run",
+            "--input", str(problem), "--output", str(inference_path),
+            "--model-file", str(args.model_file.resolve()),
+            "--sha256", args.model_sha256,
+            "--server-image", args.server_image,
+            "--model", model, "--variant", args.variant,
+            "--max-tokens", str(args.max_tokens),
+            "--context-size", str(args.context_size),
+            "--model-memory", args.model_memory,
+            "--model-cpus", str(args.model_cpus),
+        ]
+    else:
+        inference_command = [
+            sys.executable, "-m", "aardvark_inference", "--input", str(problem),
+            "--output", str(inference_path), "--backend", args.backend,
+            "--model", model, "--variant", args.variant,
+            "--checkpoint", args.checkpoint, "--max-tokens", str(args.max_tokens),
+            "--sampling", args.sampling,
+        ]
     if args.backend == "local":
         inference_command += ["--base-url", args.base_url]
     inference_run = subprocess.run(inference_command, cwd=INFERENCE_DIR,
