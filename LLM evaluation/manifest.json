@@ -1,0 +1,84 @@
+{
+  "schema_version": "aardvark-question-manifest-v1",
+  "dataset": "open-r1/codeforces",
+  "config": "verifiable",
+  "split": "test",
+  "revision": "fbe3f6e903ee854eec2e69e9d96d0306cde59baf",
+  "seed": 42,
+  "per_tier": 2,
+  "filters": {
+    "executable": true,
+    "input_mode": "stdio",
+    "official_tests_complete": true,
+    "checker": null,
+    "max_official_tests": 30
+  },
+  "problems": [
+    {
+      "id": "2008/A",
+      "title": "Sakurako's Exam",
+      "rating": 800,
+      "difficulty": "easy",
+      "problem_file": "dataset-cache/problems/2008-A.json",
+      "tests_file": "dataset-cache/tests/2008-A.json",
+      "problem_sha256": "1b12e2dbb3a7c0e6504a703874b39e0da33d83222e608c690281ad5524af9954",
+      "tests_sha256": "0fed15991ae4b264ec85ef4258d08dc171690cddc9f543702afee8c3910129b3",
+      "test_count": 5
+    },
+    {
+      "id": "2033/A",
+      "title": "Sakurako and Kosuke",
+      "rating": 800,
+      "difficulty": "easy",
+      "problem_file": "dataset-cache/problems/2033-A.json",
+      "tests_file": "dataset-cache/tests/2033-A.json",
+      "problem_sha256": "9361556a9f99c4b07e60b565ef876b89b8de3ca3032c1607107dee1b1a84df2d",
+      "tests_sha256": "a8759ab21c6c4ea1777e93ad3f643918a4a46db71422bbe027fe94affc178a15",
+      "test_count": 2
+    },
+    {
+      "id": "2038/L",
+      "title": "Bridge Renovation",
+      "rating": 1400,
+      "difficulty": "medium",
+      "problem_file": "dataset-cache/problems/2038-L.json",
+      "tests_file": "dataset-cache/tests/2038-L.json",
+      "problem_sha256": "82d65fd448110612615cc682226668885c53f45c11764ca8a45009d6793a69b3",
+      "tests_sha256": "e83e861d84968bbd4704691bbcf1812c7f5b47538dab3fb3dc1db3fd0d741e71",
+      "test_count": 27
+    },
+    {
+      "id": "2041/A",
+      "title": "The Bento Box Adventure",
+      "rating": 1300,
+      "difficulty": "medium",
+      "problem_file": "dataset-cache/problems/2041-A.json",
+      "tests_file": "dataset-cache/tests/2041-A.json",
+      "problem_sha256": "aa065f964a4c22c17045a763d9f2992267d315c5aa6600d1500a0c8ad8a34ab1",
+      "tests_sha256": "a3882a2995c0cccd20fd16f80f2cc2ccb6e17b03e6911fd640162f8f06e29c00",
+      "test_count": 12
+    },
+    {
+      "id": "2041/F",
+      "title": "Segmentation Folds",
+      "rating": 2400,
+      "difficulty": "hard",
+      "problem_file": "dataset-cache/problems/2041-F.json",
+      "tests_file": "dataset-cache/tests/2041-F.json",
+      "problem_sha256": "28f031d13008c0653699f9d4dc0f7752a6c0b9502c9ec65084d274fed294816c",
+      "tests_sha256": "9e496fd1a21536fdb15569881875fccdcd75941f62dfd8a8e97cd4933a544711",
+      "test_count": 6
+    },
+    {
+      "id": "2038/K",
+      "title": "Grid Walk",
+      "rating": 2100,
+      "difficulty": "hard",
+      "problem_file": "dataset-cache/problems/2038-K.json",
+      "tests_file": "dataset-cache/tests/2038-K.json",
+      "problem_sha256": "46e3002e2805b58381a06303a6a02682c5a0265e1a5d6d8d7411f91b63fa06de",
+      "tests_sha256": "5a9b9a22a6b453cffa1f0548b42e1d7ca3053ce71f5fbd09ed0fbd0cbcbdc4da",
+      "test_count": 13
+    }
+  ]
+}

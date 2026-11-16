@@ -42,6 +42,7 @@ does not have one, so no separate Python install is needed.
 | `LLM inference/` | Model-agnostic single-question inference interface (`aardvark_inference`) |
 | `LLM workspace/` | Sandboxed agent cluster: host orchestration scripts plus three container images |
 | `Experiment Controller/` | `experiment.sh` / `experiment.ps1` wrappers that drive the cluster |
+| `LLM evaluation/` | Fixed Codeforces question set and resumable Gemini batch evaluation (issue #9 pilot) |
 
 To pass an answer from `aardvark_inference` through the MCP sandbox and check
 the problem's examples, run `uv run run_combined.py --problem "../LLM inference/examples/two_sum_problem.json" --backend mock`
