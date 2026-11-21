@@ -53,6 +53,14 @@ collector's volume and serves a summary page at <http://localhost:8765>
 If Docker can't publish ports on your machine, print the same summary in the terminal:
 `./experiment.sh viewer --text` (PowerShell: `.\experiment.ps1 viewer -Text`).
 
+To build `metrics.db` for an evaluation run (joining results, resources and
+complexity) instead of serving the viewer, pass a run directory:
+
+```bash
+./experiment.sh viewer --report-run-dir "../LLM evaluation/runs/<id>" [--baseline gemini38]
+# PowerShell: .\experiment.ps1 viewer -ReportRunDir "..\LLM evaluation\runs\<id>" [-Baseline gemini38]
+```
+
 ## Options
 
 ```bash

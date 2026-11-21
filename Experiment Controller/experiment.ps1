@@ -5,7 +5,8 @@
 .DESCRIPTION
   Subcommands:
     run      (default) run an experiment, building images first if missing
-    viewer   web summary of collected data (http://localhost:8765); -Text prints it here
+    viewer   GUI summary of collected data (opens a window); -Text prints it here instead;
+             -ReportRunDir builds metrics.db for an evaluation run instead
     mock     full pipeline with a fake LLM (random words) + resource capture
     help     show this message
     stop     stop everything and clean up containers and the network
@@ -21,6 +22,9 @@
 .EXAMPLE
   .\experiment.ps1
   Runs with defaults: the two_sum demo problem on the scripted mock backend.
+  Starts the DataCollector around the run (use -NoCollect to skip it); the
+  mock/gemini backends don't spin up a model container, though, so it has
+  nothing to record unless the backend does.
 
 .EXAMPLE
   .\experiment.ps1 run -Backend gemini -Model gemini-2.5-flash
@@ -52,7 +56,9 @@ param(
     [switch]$Full,
     [switch]$Yes,
     [switch]$NoCollect,
-    [switch]$Text
+    [switch]$Text,
+    [string]$ReportRunDir,
+    [string]$Baseline
 )
 
 $ErrorActionPreference = 'Stop'
@@ -115,6 +121,7 @@ Parameters for run:
   -NoReset          keep previous state/ instead of clearing it
   -Quiet            no monitor output, JSON result only
   -Plain            ordinary scrolling output instead of the live window
+  -NoCollect        skip the DataCollector
 
 What mock does: the whole pipeline runs for real - model container, inference
 worker, grading cluster - except the LLM, which is a placeholder server that
@@ -135,6 +142,11 @@ Parameters for results:
 Parameters for clean:
   -Yes              skip the confirmation prompt
                     (clean never touches the results database)
+
+Parameters for viewer:
+  -Text             print the summary here instead of opening the GUI window
+  -ReportRunDir DIR build DIR/metrics/metrics.db instead of opening the viewer
+  -Baseline NAME    model alias to compare against (with -ReportRunDir)
 '@ | Write-Host
 }
 
@@ -351,6 +363,8 @@ function Invoke-Run {
         Write-Host '  backend     mock (scripted, no API key needed)'
     }
     Write-Host "  log         $log"
+    $collectOn = -not $NoCollect
+    Write-Host "  collector   $(if ($collectOn) { 'on' } else { 'off' })"
     Write-Rule
 
     $arguments = @('solve', '--problem', $Problem, '--backend', $Backend,
@@ -364,17 +378,41 @@ function Invoke-Run {
 
     $cancelHandler = Register-EmergencyStop
     $status = 0
+    $resources = $null
     try {
+        if ($collectOn) {
+            Push-Location $CollectorDir
+            try {
+                if (-not (Test-Image $CollectorImage)) {
+                    & uv run run_collector.py build 2>&1 | Out-Null
+                    if ($LASTEXITCODE -ne 0) { throw 'could not build the DataCollector image' }
+                }
+                & uv run run_collector.py start 2>&1 | Out-Null
+                if ($LASTEXITCODE -ne 0) { throw 'could not start the DataCollector' }
+                $script:CollectorStarted = $true
+            } finally { Pop-Location }
+            Start-Sleep -Seconds 2   # let it subscribe to Docker events before the model starts
+        }
+
         # No Tee-Object here, deliberately. The scrolling window needs the
         # console: piping would hide the TTY and write cursor escape codes into
         # the log. run_agent.py writes the log itself via --log, so the full
         # transcript is kept regardless of the window's size.
         Invoke-InWorkspace $arguments
         $status = $LASTEXITCODE
+
+        if ($collectOn) {
+            Start-Sleep -Seconds 3   # the collector writes its record when the model container exits
+            $resources = Join-Path $StateDir 'resources.jsonl'
+            Push-Location $CollectorDir
+            try { & uv run run_collector.py export --output $resources 2>&1 | Out-Null } finally { Pop-Location }
+            if ($LASTEXITCODE -ne 0) { $resources = $null }
+        }
     } finally {
         # Second line of defence. The CancelKeyPress handler covers Ctrl-C;
         # this covers errors and any other exit path. Both are idempotent.
         Unregister-EmergencyStop $cancelHandler
+        Stop-Collector
         if (-not $script:Stopping) {
             $script:Stopping = $true
             try { Invoke-Stop -Silent } catch { }
@@ -390,6 +428,9 @@ function Invoke-Run {
     }
     Write-Host "  log         $log"
     Write-Host "  artifacts   $StateDir"
+    if ($collectOn -and $resources) {
+        Write-Host "  resources   $resources"
+    }
     Write-Rule
     exit $status
 }
@@ -498,12 +539,16 @@ function Invoke-Viewer {
             & uv run run_viewer.py build 2>&1 | Out-Null
             if ($LASTEXITCODE -ne 0) { throw 'could not build the DataViewer image' }
         }
-        if ($Text) {
+        if ($ReportRunDir) {
+            $reportArgs = @('report', '--run-dir', $ReportRunDir)
+            if ($Baseline) { $reportArgs += @('--baseline', $Baseline) }
+            & uv run run_viewer.py @reportArgs
+            if ($LASTEXITCODE -ne 0) { throw 'could not build metrics.db' }
+        } elseif ($Text) {
             & uv run run_viewer.py text
         } else {
-            & uv run run_viewer.py start
+            & uv run run_viewer.py gui
             if ($LASTEXITCODE -ne 0) { throw 'could not start the viewer' }
-            Write-Host '  stop it with: .\experiment.ps1 stop'
         }
     } finally { Pop-Location }
 }

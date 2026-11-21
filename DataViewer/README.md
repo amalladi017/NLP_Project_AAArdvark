@@ -5,17 +5,28 @@ recorded. It is its own container so it can grow into the analysis tool without
 touching the collector, which only collects.
 
 ```bash
+uv sync --group data-viewer   # gui needs nicegui + pywebview on the host
 uv run run_viewer.py build
-uv run run_viewer.py start    # http://localhost:8765, auto-refreshes
-uv run run_viewer.py text     # same summary in the terminal, no port needed
-uv run run_viewer.py stop
+uv run run_viewer.py gui      # opens a window, auto-refreshes every 5s
+uv run run_viewer.py text     # same summary in the terminal; container only
 ```
 
 Normally started through the controller: `./experiment.sh viewer`.
 
-It mounts the `aardvark-collector-data` volume read-only, runs unprivileged on a
-read-only filesystem, and has no Docker socket. Code lives in `dataviewer/`: `viewer.py` renders the summary;
-`report.py`, `complexity.py` and `details.py` do the analysis.
+`gui` is a real desktop window, not a web page you have to visit: a
+[NiceGUI](https://nicegui.io) app opened with `native=True` (via
+[pywebview](https://pywebview.flowrl.com/)). It runs as a plain process on the
+host rather than in the container, since a window needs a display and the
+container has none; it only shells out to a disposable, hardened `busybox`
+container each refresh to read `resources.jsonl` out of the collector's
+volume. `build`, `text` and `report` are unaffected and still run entirely
+inside the sandboxed DataViewer container.
+
+The `text` and `report` containers mount the `aardvark-collector-data` volume
+read-only, run unprivileged on a read-only filesystem, and have no Docker
+socket. Code lives in `dataviewer/`: `viewer.py` holds the shared JSONL
+parsing and the `text` summary; `report.py`, `complexity.py` and `details.py`
+do the analysis; the GUI itself lives in `run_viewer.py`.
 
 ## Analysis: `report`
 

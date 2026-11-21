@@ -1,4 +1,8 @@
-"""Entry point: `serve` runs the summary page, `text` prints it, `report` builds metrics.db."""
+"""Entry point: `text` prints the collector summary, `report` builds metrics.db.
+
+The GUI (`run_viewer.py gui`) runs natively on the host instead of in this
+container, so there is no `gui` subcommand here.
+"""
 
 from __future__ import annotations
 
@@ -10,10 +14,8 @@ from pathlib import Path
 def main() -> int:
     parser = argparse.ArgumentParser(prog="dataviewer", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("serve", "text"):
-        p = sub.add_parser(name)
-        p.add_argument("--data", type=Path, default=Path("/data/resources.jsonl"))
-    sub.choices["serve"].add_argument("--port", type=int, default=8765)
+    text = sub.add_parser("text")
+    text.add_argument("--data", type=Path, default=Path("/data/resources.jsonl"))
     report = sub.add_parser("report", help="join results, resources and complexity into metrics.db")
     report.add_argument("--run-dir", type=Path, required=True,
                         help="an evaluation run directory containing results.jsonl")
@@ -25,12 +27,6 @@ def main() -> int:
     if args.command == "text":
         from .viewer import text_summary
         print(text_summary(args.data))
-    elif args.command == "serve":
-        from .viewer import serve
-        try:
-            serve(args.data, args.port)
-        except KeyboardInterrupt:
-            pass
     else:
         from .report import write_report  # imported lazily: needs bigopy
         if not (args.run_dir / "results.jsonl").is_file():

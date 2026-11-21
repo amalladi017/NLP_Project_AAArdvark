@@ -9,8 +9,9 @@ RUN uv pip install --system --no-cache "bigopy>=0.1"
 COPY dataviewer /app/dataviewer
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONNOUSERSITE=1
-# `serve` and `text` run unprivileged (run_viewer.py sets --user nobody); `report`
-# needs to write into the run directory, so it runs as root with all capabilities
-# dropped, no network and a read-only root filesystem. No Docker socket is mounted.
+# `text` runs unprivileged (run_viewer.py sets --user nobody); `report` needs to
+# write into the run directory, so it runs as root with all capabilities dropped,
+# no network and a read-only root filesystem. No Docker socket is mounted. The
+# GUI (run_viewer.py gui) runs natively on the host, not in this container.
 ENTRYPOINT ["python3", "-m", "dataviewer"]
-CMD ["serve"]
+CMD ["text"]
