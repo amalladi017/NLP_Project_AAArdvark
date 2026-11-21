@@ -362,13 +362,19 @@ async def run_precomputed(session: Client, tools: list, *, monitor: Monitor, **_
         output = result.split(marker, 1)[1].split("\n\nstderr:\n", 1)[0] if marker in result else ""
         passed = (result.startswith("exit_code: 0\n")
                   and output.split() == example["output"].split())
+        # Whatever the program wrote to stderr: the Python traceback if it crashed.
+        stderr = result.split("\n\nstderr:\n", 1)[1] if "\n\nstderr:\n" in result else ""
         checks.append({"test": number, "kind": test_kind, "passed": passed,
-                       "expected": example["output"], "actual": output,
+                       "input": example["input"], "expected": example["output"], "actual": output,
+                       "stderr": stderr,
                        "sandbox_wall_seconds": wall_seconds})
-        if not passed:
-            return {"submitted": False, "reason": f"{test_kind} {number} failed",
-                    "checks": checks, "trace": trace,
-                    "turns": len(trace), "tool_calls": len(trace)}
+
+    # Run every test (no early exit) so all failing tests get recorded.
+    failed = [str(check["test"]) for check in checks if not check["passed"]]
+    if failed:
+        return {"submitted": False, "reason": f"{test_kind} {', '.join(failed)} failed",
+                "checks": checks, "trace": trace,
+                "turns": len(trace), "tool_calls": len(trace)}
 
     confirmed = await call("submit_answer", {
         "reasoning": f"Inference result {payload['fingerprint'][:12]} passed "

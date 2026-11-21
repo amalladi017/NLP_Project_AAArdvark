@@ -11,12 +11,55 @@ they are equivalent:
 | build | `./experiment.sh build` | `.\experiment.ps1 build` |
 | logs | `./experiment.sh logs` | `.\experiment.ps1 logs` |
 | results | `./experiment.sh results` | `.\experiment.ps1 results` |
+| mock | `./experiment.sh mock` | `.\experiment.ps1 mock` |
+| viewer | `./experiment.sh viewer` | `.\experiment.ps1 viewer` |
+| help | `./experiment.sh help` | `.\experiment.ps1 help` |
 | clean | `./experiment.sh clean` | `.\experiment.ps1 clean` |
 
 `run` is the default, so the bare script name starts an experiment. It checks
 prerequisites, builds the three images if any are missing, runs the agent while
 streaming a readable monitor to the console, then tears the containers down —
 including on Ctrl-C.
+
+`build` builds every image the experiment can start: the three grading images, the
+DataCollector, the DataViewer, and the inference worker and fake-LLM images used by
+`mock`. `run` and `mock` still build only what they need when something is missing.
+
+## Mock experiment (no real LLM)
+
+`mock` runs the whole pipeline for real except the LLM: a model container,
+the inference worker and the grading cluster all start, but the model is a
+placeholder server that answers with random words. The answer is not valid
+code, so the usual outcome is "code was not accepted"; the run still counts as
+successful because every stage ran. It also starts the
+[DataCollector](../DataCollector/README.md) around the run and prints the
+model container's CPU time and RAM. No GPU, model download or API key needed.
+
+```bash
+./experiment.sh mock                 # PowerShell: .\experiment.ps1 mock
+./experiment.sh mock --no-collect    # PowerShell: -NoCollect
+```
+
+Output goes to `mock-results/<timestamp>/` (git-ignored): the inference and
+combined reports, `run.log`, and `resources.jsonl` from the collector. Not to
+be confused with `run --backend mock`, which is the older scripted agent that
+never starts a model container.
+
+## Viewing collected data
+
+`viewer` starts the [DataViewer](../DataViewer) container (`aardvark-data-viewer`), which mounts the
+collector's volume and serves a summary page at <http://localhost:8765>
+(record count, total CPU, peak RAM, latest records; auto-refreshes). `stop` removes it.
+If Docker can't publish ports on your machine, print the same summary in the terminal:
+`./experiment.sh viewer --text` (PowerShell: `.\experiment.ps1 viewer -Text`).
+
+To build `metrics.db` for an evaluation run (joining results, resources and
+complexity) instead of serving the viewer, pass a run directory:
+
+```bash
+./experiment.sh viewer --report-run-dir "../LLM evaluation/runs/<id>" [--baseline gemini38]
+# PowerShell: .\experiment.ps1 viewer -ReportRunDir "..\LLM evaluation\runs\<id>" [-Baseline gemini38]
+```
 
 ## Options
 

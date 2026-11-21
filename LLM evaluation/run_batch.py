@@ -207,7 +207,7 @@ def main() -> int:
         model = models[name]
         if model["backend"] == "local":
             parser.error(f"{name}: batch evaluation requires local-docker, not host local inference")
-        if model["backend"] == "local-docker":
+        if model["backend"] == "local-docker" and not model.get("mock_model"):
             checkpoint = (HERE / model["model_file"]).resolve()
             if not checkpoint.is_file():
                 parser.error(f"{name}: missing checkpoint {checkpoint}; prepare or provide the model file")
@@ -226,7 +226,9 @@ def main() -> int:
                       WORKSPACE / "agent" / "agent_loop.py", WORKSPACE / "mcp_server.py",
                       WORKSPACE / "local_inference" / "run_local.py",
                       WORKSPACE / "local_inference" / "worker.py",
-                      WORKSPACE / "local_inference" / "Dockerfile"]
+                      WORKSPACE / "local_inference" / "Dockerfile",
+                      WORKSPACE / "local_inference" / "mock_model" / "server.py",
+                      WORKSPACE / "local_inference" / "mock_model" / "Dockerfile"]
     pipeline_hash = digest([hashlib.sha256(path.read_bytes()).hexdigest()
                             for path in pipeline_files])
     selection = {
@@ -269,9 +271,12 @@ def main() -> int:
                 "--sampling", model["sampling"],
             ]
             if model["backend"] == "local-docker":
+                if model.get("mock_model"):
+                    command.append("--mock-model")
+                else:
+                    command += ["--model-file", str(HERE / model["model_file"]),
+                                "--model-sha256", model["sha256"]]
                 command += [
-                    "--model-file", str(HERE / model["model_file"]),
-                    "--model-sha256", model["sha256"],
                     "--server-image", model["server_image"],
                     "--context-size", str(model["context_size"]),
                     "--model-memory", model["model_memory"],
