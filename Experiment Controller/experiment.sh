@@ -9,7 +9,8 @@
 #   ./experiment.sh stop                   stop everything and clean up
 #   ./experiment.sh status                 what is running right now
 #   ./experiment.sh build                  build every image (grading, collector, viewer, mock)
-#   ./experiment.sh viewer                 web summary of collected data (localhost:8765); --text prints it here
+#   ./experiment.sh viewer                 GUI summary of collected data (opens a window); --text prints it here;
+#                                           --report-run-dir builds metrics.db for an evaluation run instead
 #   ./experiment.sh logs                   tail the most recent run log
 #   ./experiment.sh results                submitted answers from the database
 #   ./experiment.sh clean                  stop, plus delete state/ and logs/
@@ -52,6 +53,8 @@ COLLECTOR_DIR="$PROJECT_ROOT/DataCollector"
 VIEWER_DIR="$PROJECT_ROOT/DataViewer"
 VIEWER_IMAGE="aardvark-data-viewer:latest"
 TEXT=0
+REPORT_RUN_DIR=""
+REPORT_BASELINE=""
 COLLECTOR_IMAGE="aardvark-data-collector:latest"
 MOCK_DIR="$HERE/mock-results"
 
@@ -73,6 +76,7 @@ Flags for `run`:
   --no-reset         keep previous state/ instead of clearing it
   -q, --quiet        no monitor output, JSON result only
   --plain            ordinary scrolling output instead of the live window
+  --no-collect       skip the DataCollector
 
 What `mock` does: the whole pipeline runs for real - model container, inference
 worker, grading cluster - except the LLM, which is a placeholder server that
@@ -93,6 +97,11 @@ Flags for `results`:
 Flags for `clean`:
   --yes              skip the confirmation prompt
                      (clean never touches the results database)
+
+Flags for `viewer`:
+  --text                print the summary here instead of opening the GUI window
+  --report-run-dir DIR   build DIR/metrics/metrics.db instead of opening the viewer
+  --baseline NAME        model alias to compare against (with --report-run-dir)
 EOF
 }
 
@@ -212,6 +221,7 @@ do_run() {
         say "  backend     mock (scripted, no API key needed)"
     fi
     say "  log         $log"
+    say "  collector   $([ "$COLLECT" -eq 1 ] && echo on || echo off)"
     rule
 
     say "  Press Ctrl-C at any time for an emergency stop."
@@ -224,6 +234,16 @@ do_run() {
     trap emergency_stop INT TERM
     # Belt and braces: any other exit path (error, kill, set -e) also sweeps.
     trap 'emergency_cleanup_on_exit' EXIT
+
+    if [ "$COLLECT" -eq 1 ]; then
+        image_exists "$COLLECTOR_IMAGE" \
+            || ( cd "$COLLECTOR_DIR" && uv run run_collector.py build >/dev/null ) \
+            || die "could not build the DataCollector image"
+        ( cd "$COLLECTOR_DIR" && uv run run_collector.py start >/dev/null ) \
+            || die "could not start the DataCollector"
+        COLLECTOR_STARTED=1
+        sleep 2   # let it subscribe to Docker events before the model starts
+    fi
 
     local args=(solve --problem "$PROBLEM" --backend "$BACKEND"
                 --model "$MODEL" --max-turns "$MAX_TURNS")
@@ -241,6 +261,15 @@ do_run() {
     ( cd "$WORKSPACE" && PYTHONUNBUFFERED=1 uv run run_agent.py "${args[@]}" )
     local status=$?
     set -e
+
+    local resources=""
+    if [ "$COLLECT" -eq 1 ]; then
+        sleep 3   # the collector writes its record when the model container exits
+        resources="$STATE_DIR/resources.jsonl"
+        ( cd "$COLLECTOR_DIR" && uv run run_collector.py export --output "$resources" >/dev/null 2>&1 ) \
+            || resources=""
+    fi
+    stop_collector
     trap - INT TERM EXIT
 
     say ""
@@ -252,6 +281,7 @@ do_run() {
     fi
     say "  log         $log"
     say "  artifacts   $STATE_DIR"
+    [ -n "$resources" ] && say "  resources   $resources"
     rule
     return "$status"
 }
@@ -392,11 +422,15 @@ do_results() {
 do_viewer() {
     require_tools
     image_exists "$VIEWER_IMAGE"         || ( cd "$VIEWER_DIR" && uv run run_viewer.py build >/dev/null )         || die "could not build the DataViewer image"
-    if [ "$TEXT" -eq 1 ]; then
+    if [ -n "$REPORT_RUN_DIR" ]; then
+        local extra=()
+        [ -n "$REPORT_BASELINE" ] && extra=(--baseline "$REPORT_BASELINE")
+        ( cd "$VIEWER_DIR" && uv run run_viewer.py report --run-dir "$REPORT_RUN_DIR" "${extra[@]}" ) \
+            || die "could not build metrics.db"
+    elif [ "$TEXT" -eq 1 ]; then
         ( cd "$VIEWER_DIR" && uv run run_viewer.py text )
     else
-        ( cd "$VIEWER_DIR" && uv run run_viewer.py start ) || die "could not start the viewer"
-        say "  stop it with: ./experiment.sh stop"
+        ( cd "$VIEWER_DIR" && uv run run_viewer.py gui ) || die "could not start the viewer"
     fi
 }
 
@@ -516,6 +550,8 @@ while [ $# -gt 0 ]; do
         --plain)     VIEW="plain"; shift ;;
         --no-collect) COLLECT=0; shift ;;
         --text)      TEXT=1; shift ;;
+        --report-run-dir) REPORT_RUN_DIR="$2"; shift 2 ;;
+        --baseline)  REPORT_BASELINE="$2"; shift 2 ;;
         -h|--help)   usage; exit 0 ;;
         *) printf 'unknown flag: %s\n' "$1" >&2; usage >&2; exit 2 ;;
     esac

@@ -47,6 +47,8 @@ data-collector = [
 ]
 data-viewer = [
     "bigopy>=0.1",      # DataViewer/dataviewer/complexity.py, report.py
+    "nicegui>=1.4",     # DataViewer/run_viewer.py: gui(), runs natively on the host
+    "pywebview>=5",     # DataViewer/run_viewer.py: gui()'s native window
 ]
 mcp-server = [
     "mcp>=2,<3",         # "LLM workspace"/mcp_server.py: MCPServer
