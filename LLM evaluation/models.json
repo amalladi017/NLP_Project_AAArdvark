@@ -2,11 +2,16 @@
   "schema_version": "aardvark-model-config-v1",
   "models": {
     "mock": {
-      "backend": "mock",
+      "backend": "local-docker",
       "id": "mock",
-      "variant": "smoke",
-      "checkpoint": "scripted-two-sum",
-      "max_tokens": 1024,
+      "variant": "mock",
+      "checkpoint": "mock-random-strings-v1",
+      "mock_model": true,
+      "server_image": "aardvark-mock-model:latest",
+      "context_size": 4096,
+      "model_memory": "256m",
+      "model_cpus": 1,
+      "max_tokens": 256,
       "sampling": "auto"
     },
     "gemini38": {

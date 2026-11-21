@@ -236,18 +236,24 @@ def main(argv: list[str]) -> int:
     except OSError as exc:
         print("runner: cannot read " + target + ": " + str(exc), file=sys.stderr)
         return 2
+    import linecache, traceback
     try:
         code = compile(source, target, "exec")
     except SyntaxError as exc:
-        print("SyntaxError: " + str(exc.msg) + " (line " + str(exc.lineno) + ")",
-              file=sys.stderr)
+        # Same text Python itself prints: File "...", line N, the code, a caret.
+        sys.stderr.write("".join(traceback.format_exception_only(type(exc), exc)))
         return 1
+
+    # Hand the source to linecache so tracebacks can show the offending line.
+    # linecache normally re-reads the file, which the sandbox will forbid.
+    # An mtime of None means "never re-check this entry".
+    linecache.cache[target] = (len(source), None, source.splitlines(True), target)
 
     # Pre-import what the interpreter needs for a clean shutdown, plus the
     # modules solutions commonly use. Doing it before the seal warms the
     # import caches, so the hook's stdlib allowance is a fallback rather than
     # something every import depends on.
-    import codecs, encodings.utf_8, linecache  # noqa: F401
+    import codecs, encodings.utf_8  # noqa: F401
     for name in ("json", "re", "math", "collections", "itertools", "functools",
                  "heapq", "bisect", "string", "decimal", "fractions", "array",
                  "datetime", "copy", "random", "textwrap", "unicodedata"):
@@ -255,6 +261,14 @@ def main(argv: list[str]) -> int:
             __import__(name)
         except ImportError:
             pass
+
+    # Format a throwaway exception now. The traceback module imports helpers
+    # lazily on first use (e.g. _colorize on newer Pythons), and after the seal
+    # those imports would be denied and the real traceback would be lost.
+    try:
+        raise ValueError("warm-up")
+    except ValueError as warm:
+        traceback.format_exception(type(warm), warm, warm.__traceback__)
 
     sys.argv = [target]
 
@@ -275,9 +289,14 @@ def main(argv: list[str]) -> int:
     except SystemExit as exc:
         return int(exc.code or 0)
     except BaseException as exc:
-        # Format manually: traceback.print_exc() wants to read source files to
-        # show context lines, which the hook now denies.
-        print(type(exc).__name__ + ": " + str(exc), file=sys.stderr)
+        # Full Python traceback. Source lines come from the linecache entry
+        # primed above, so nothing needs to read a file. tb_next skips this
+        # runner's own exec() frame so the trace starts at the solution.
+        try:
+            tb = exc.__traceback__.tb_next or exc.__traceback__
+            sys.stderr.write("".join(traceback.format_exception(type(exc), exc, tb)))
+        except BaseException:
+            print(type(exc).__name__ + ": " + str(exc), file=sys.stderr)
         return 1
     return 0
 
