@@ -36,7 +36,9 @@ process = subprocess.Popen(
     bufsize=1,
 )
 
-with (RUN_DIR.parent / "eval_runner.log").open("w", encoding="utf-8") as log_f:
+with (RUN_DIR.parent / "eval_runner.log").open("a", encoding="utf-8") as log_f:
+    log_f.write(f"\n--- Resuming evaluation pipeline ---\n")
+    log_f.flush()
     for line in process.stdout:
         sys.stdout.write(line)
         sys.stdout.flush()
