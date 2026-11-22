@@ -19,8 +19,8 @@ TERMINAL = {"official_tests_passed", "official_tests_failed",
             "generation_failed", "invalid_code"}
 SUMMARY_COLUMNS = (
     "model", "difficulty", "evaluated", "correct", "accuracy",
-    "input_tokens", "output_tokens", "generation_seconds", "sandbox_wall_seconds",
-    "pair_wall_seconds",
+    "input_tokens", "output_tokens", "total_tokens", "tokens_per_sec",
+    "generation_seconds", "sandbox_wall_seconds", "pair_wall_seconds",
     "cpu_peak_percent", "gpu_peak_percent", "peak_ram_mb", "peak_vram_mb",
 )
 
@@ -86,16 +86,20 @@ def aggregate(records: list[dict], model_names: list[str]) -> list[dict]:
             if not group:
                 continue
             correct = sum(record["correct"] for record in group)
+            in_tok = sum(record["input_tokens"] or 0 for record in group) if all(record.get("input_tokens") is not None for record in group) else None
+            out_tok = sum(record["output_tokens"] or 0 for record in group) if all(record.get("output_tokens") is not None for record in group) else None
+            tot_tok = sum(record["total_tokens"] or 0 for record in group) if all(record.get("total_tokens") is not None for record in group) else None
+            gen_sec = round(sum(record["generation_seconds"] for record in group), 4) if all(record.get("generation_seconds") is not None for record in group) else None
+            tok_per_sec = round(out_tok / gen_sec, 2) if (gen_sec and gen_sec > 0 and out_tok is not None) else None
             rows.append({
                 "model": name, "difficulty": tier,
                 "evaluated": len(group), "correct": correct,
                 "accuracy": round(correct / len(group), 4),
-                "input_tokens": sum(record["input_tokens"] or 0 for record in group)
-                                if all(record["input_tokens"] is not None for record in group) else None,
-                "output_tokens": sum(record["output_tokens"] or 0 for record in group)
-                                 if all(record["output_tokens"] is not None for record in group) else None,
-                "generation_seconds": round(sum(record["generation_seconds"] for record in group), 4)
-                                      if all(record["generation_seconds"] is not None for record in group) else None,
+                "input_tokens": in_tok,
+                "output_tokens": out_tok,
+                "total_tokens": tot_tok,
+                "tokens_per_sec": tok_per_sec,
+                "generation_seconds": gen_sec,
                 "sandbox_wall_seconds": round(sum(record["sandbox_wall_seconds"] for record in group), 4)
                                         if all(record["sandbox_wall_seconds"] is not None for record in group) else None,
                 "pair_wall_seconds": round(sum(record["pair_wall_seconds"] for record in group), 4)
@@ -110,7 +114,8 @@ def comparison(records: list[dict], problems: list[dict], model_names: list[str]
     by_pair = {(record["problem_id"], record["model"]): record for record in records}
     columns = ["problem_id", "difficulty", "rating"]
     for name in model_names:
-        columns += [name + "_status", name + "_correct", name + "_output_tokens"]
+        columns += [name + "_status", name + "_correct", name + "_output_tokens",
+                    name + "_total_tokens", name + "_tokens_per_sec"]
     rows = []
     for problem in problems:
         row = {"problem_id": problem["id"], "difficulty": problem["difficulty"],
@@ -120,6 +125,8 @@ def comparison(records: list[dict], problems: list[dict], model_names: list[str]
             row[name + "_status"] = record.get("status")
             row[name + "_correct"] = record.get("correct")
             row[name + "_output_tokens"] = record.get("output_tokens")
+            row[name + "_total_tokens"] = record.get("total_tokens")
+            row[name + "_tokens_per_sec"] = record.get("tokens_per_sec")
         rows.append(row)
     return columns, rows
 
@@ -137,17 +144,33 @@ def make_record(problem: dict, alias: str, model: dict, key: str,
         status = "generation_failed"
     elif status == "failed" and summary.get("reason") == "code was not accepted":
         status = "invalid_code"
+    
+    input_tokens = generation.get("input_tokens")
+    output_tokens = generation.get("output_tokens")
+    gen_seconds = generation.get("latency_seconds")
+    total_tokens = (input_tokens + output_tokens) if (input_tokens is not None and output_tokens is not None) else None
+    tokens_per_sec = round(output_tokens / gen_seconds, 2) if (gen_seconds and gen_seconds > 0 and output_tokens is not None) else None
+    generated_code = generation.get("generated_code") or ""
+    code_chars = len(generated_code)
+
     return {
         "key": key, "problem_id": problem["id"], "difficulty": problem["difficulty"],
         "rating": problem["rating"], "model": alias, "model_id": model["id"],
         "variant": model["variant"], "checkpoint": model["checkpoint"],
+        "tier": model.get("tier"),
+        "compression_type": model.get("compression_type"),
+        "teacher": model.get("teacher"),
+        "student": model.get("student"),
         "status": status,
         "correct": status == "official_tests_passed",
         "tests_total": problem["test_count"], "tests_run": len(checks),
         "tests_passed": sum(check.get("passed") is True for check in checks),
-        "input_tokens": generation.get("input_tokens"),
-        "output_tokens": generation.get("output_tokens"),
-        "generation_seconds": generation.get("latency_seconds"),
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "total_tokens": total_tokens,
+        "tokens_per_sec": tokens_per_sec,
+        "code_chars": code_chars,
+        "generation_seconds": gen_seconds,
         "pair_wall_seconds": round(pair_wall_seconds, 4),
         "sandbox_wall_seconds": round(sum(check.get("sandbox_wall_seconds", 0)
                                           for check in checks), 4) if checks else None,
@@ -166,6 +189,7 @@ def main() -> int:
     parser.add_argument("--models", nargs="+", default=["gemini38", "gemini37"])
     parser.add_argument("--difficulty", choices=("easy", "medium", "hard", "all"), default="all")
     parser.add_argument("--limit-per-tier", type=int, default=None)
+    parser.add_argument("--base-url", default="http://127.0.0.1:11434/v1", help="Ollama or OpenAI-compatible base URL")
     parser.add_argument("--run-dir", type=Path)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
@@ -206,8 +230,8 @@ def main() -> int:
     for name in args.models:
         model = models[name]
         if model["backend"] == "local":
-            parser.error(f"{name}: batch evaluation requires local-docker, not host local inference")
-        if model["backend"] == "local-docker" and not model.get("mock_model"):
+            pass
+        elif model["backend"] == "local-docker" and not model.get("mock_model"):
             checkpoint = (HERE / model["model_file"]).resolve()
             if not checkpoint.is_file():
                 parser.error(f"{name}: missing checkpoint {checkpoint}; prepare or provide the model file")
@@ -270,7 +294,10 @@ def main() -> int:
                 "--max-tokens", str(model["max_tokens"]),
                 "--sampling", model["sampling"],
             ]
-            if model["backend"] == "local-docker":
+            if model["backend"] == "local":
+                base_url = model.get("base_url") or args.base_url
+                command += ["--base-url", base_url]
+            elif model["backend"] == "local-docker":
                 if model.get("mock_model"):
                     command.append("--mock-model")
                 else:
