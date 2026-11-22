@@ -63,6 +63,8 @@ def main() -> int:
     parser.add_argument("--sampling", choices=("auto", "model-default"), default="auto")
     parser.add_argument("--tests", type=Path,
                         help="JSON list of grading cases kept separate from the model prompt")
+    parser.add_argument("--keep-cluster", action="store_true", default=False,
+                        help="keep the Docker cluster up across questions")
     parser.add_argument("--output-dir", type=Path, default=RESULTS_DIR)
     args = parser.parse_args()
     model = args.model or {
@@ -136,6 +138,8 @@ def main() -> int:
             "--backend", "precomputed", "--model", model,
             "--inference-result", str(inference_path), "--reset", "--quiet",
         ]
+        if args.keep_cluster:
+            command.append("--keep-cluster")
         if tests:
             command += ["--evaluation-tests", str(tests)]
         agent_run = subprocess.run(command, cwd=HERE, capture_output=True,

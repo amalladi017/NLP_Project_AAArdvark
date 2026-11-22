@@ -192,6 +192,8 @@ def main() -> int:
     parser.add_argument("--base-url", default="http://127.0.0.1:11434/v1", help="Ollama or OpenAI-compatible base URL")
     parser.add_argument("--run-dir", type=Path)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--keep-cluster", action=argparse.BooleanOptionalAction, default=True,
+                        help="keep the Docker cluster up across questions (default: True)")
     args = parser.parse_args()
     if args.limit_per_tier is not None and args.limit_per_tier <= 0:
         parser.error("--limit-per-tier must be positive")
@@ -266,69 +268,95 @@ def main() -> int:
     run_dir = (args.run_dir or HERE / "runs" / default_name).resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
     meta_path = run_dir / "selection.json"
-    if meta_path.exists() and read_json(meta_path) != selection:
-        parser.error(f"run directory has a different selection: {run_dir}")
-    write_json(meta_path, selection)
+    if meta_path.exists():
+        saved = read_json(meta_path)
+        if (saved.get("manifest_sha256") == selection["manifest_sha256"] and
+            saved.get("problem_ids") == selection["problem_ids"]):
+            selection = saved
+        elif saved != selection:
+            parser.error(f"run directory has a different selection: {run_dir}")
+    else:
+        write_json(meta_path, selection)
     write_json(run_dir / "manifest.json", manifest)
     journal = run_dir / "results.jsonl"
     latest = load_records(journal)
+    completed_pairs = {
+        (record["problem_id"], record["model"]): record
+        for record in latest.values()
+        if record.get("status") in TERMINAL
+    }
 
-    for alias in args.models:
-        model = models[alias]
-        for problem in problems:
-            key = digest([selection, problem["problem_sha256"],
-                          problem["tests_sha256"], alias])
-            if key in latest and latest[key]["status"] in TERMINAL:
-                print(f"SKIP {problem['id']} {alias}: {latest[key]['status']}")
-                continue
-            output_dir = run_dir / "problems" / problem["id"].replace("/", "-") / alias
-            output_dir.mkdir(parents=True, exist_ok=True)
-            before = set(output_dir.glob("*.combined.json"))
-            command = [
-                sys.executable, str(WORKSPACE / "run_combined.py"),
-                "--problem", str(HERE / problem["problem_file"]),
-                "--tests", str(HERE / problem["tests_file"]),
-                "--output-dir", str(output_dir),
-                "--backend", model["backend"], "--model", model["id"],
-                "--variant", model["variant"], "--checkpoint", model["checkpoint"],
-                "--max-tokens", str(model["max_tokens"]),
-                "--sampling", model["sampling"],
-            ]
-            if model["backend"] == "local":
-                base_url = model.get("base_url") or args.base_url
-                command += ["--base-url", base_url]
-            elif model["backend"] == "local-docker":
-                if model.get("mock_model"):
-                    command.append("--mock-model")
-                else:
-                    command += ["--model-file", str(HERE / model["model_file"]),
-                                "--model-sha256", model["sha256"]]
-                command += [
-                    "--server-image", model["server_image"],
-                    "--context-size", str(model["context_size"]),
-                    "--model-memory", model["model_memory"],
-                    "--model-cpus", str(model["model_cpus"]),
-                    "--accelerator", model.get("accelerator", "cpu"),
-                    "--gpu-devices", model.get("gpu_devices", "all"),
-                    "--gpu-layers", str(model.get("gpu_layers", 0)),
+    try:
+        for alias in args.models:
+            model = models[alias]
+            for problem in problems:
+                key = digest([selection, problem["problem_sha256"],
+                              problem["tests_sha256"], alias])
+                if key in latest and latest[key]["status"] in TERMINAL:
+                    print(f"SKIP {problem['id']} {alias}: {latest[key]['status']}")
+                    continue
+                if (problem["id"], alias) in completed_pairs:
+                    rec = completed_pairs[(problem["id"], alias)]
+                    print(f"SKIP {problem['id']} {alias}: {rec['status']}")
+                    continue
+                output_dir = run_dir / "problems" / problem["id"].replace("/", "-") / alias
+                output_dir.mkdir(parents=True, exist_ok=True)
+                before = set(output_dir.glob("*.combined.json"))
+                command = [
+                    sys.executable, str(WORKSPACE / "run_combined.py"),
+                    "--problem", str(HERE / problem["problem_file"]),
+                    "--tests", str(HERE / problem["tests_file"]),
+                    "--output-dir", str(output_dir),
+                    "--backend", model["backend"], "--model", model["id"],
+                    "--variant", model["variant"], "--checkpoint", model["checkpoint"],
+                    "--max-tokens", str(model["max_tokens"]),
+                    "--sampling", model["sampling"],
                 ]
-            print(f"RUN {problem['id']} {alias}", flush=True)
-            pair_started = time.perf_counter()
-            result = subprocess.run(command, cwd=WORKSPACE, capture_output=True,
-                                    text=True, encoding="utf-8", errors="replace")
-            pair_wall_seconds = time.perf_counter() - pair_started
-            created = sorted(set(output_dir.glob("*.combined.json")) - before)
-            report_path = created[-1] if created else None
-            record = make_record(problem, alias, model, key, report_path, result,
-                                 pair_wall_seconds)
-            append_record(journal, record)
-            latest[key] = record
-            print(f"  {record['status']} ({record['tests_passed']}/{record['tests_run']} "
-                  f"tests run); report: {record['report']}")
-            current = list(latest.values())
-            write_csv(run_dir / "summary.csv", SUMMARY_COLUMNS, aggregate(current, args.models))
-            columns, rows = comparison(current, problems, args.models)
-            write_csv(run_dir / "comparisons.csv", columns, rows)
+                if args.keep_cluster:
+                    command.append("--keep-cluster")
+                if model["backend"] == "local":
+                    base_url = model.get("base_url") or args.base_url
+                    command += ["--base-url", base_url]
+                elif model["backend"] == "local-docker":
+                    if model.get("mock_model"):
+                        command.append("--mock-model")
+                    else:
+                        command += ["--model-file", str(HERE / model["model_file"]),
+                                    "--model-sha256", model["sha256"]]
+                    command += [
+                        "--server-image", model["server_image"],
+                        "--context-size", str(model["context_size"]),
+                        "--model-memory", model["model_memory"],
+                        "--model-cpus", str(model["model_cpus"]),
+                        "--accelerator", model.get("accelerator", "cpu"),
+                        "--gpu-devices", model.get("gpu_devices", "all"),
+                        "--gpu-layers", str(model.get("gpu_layers", 0)),
+                    ]
+                print(f"RUN {problem['id']} {alias}", flush=True)
+                pair_started = time.perf_counter()
+                result = subprocess.run(command, cwd=WORKSPACE, capture_output=True,
+                                        text=True, encoding="utf-8", errors="replace")
+                pair_wall_seconds = time.perf_counter() - pair_started
+                created = sorted(set(output_dir.glob("*.combined.json")) - before)
+                report_path = created[-1] if created else None
+                record = make_record(problem, alias, model, key, report_path, result,
+                                     pair_wall_seconds)
+                append_record(journal, record)
+                latest[key] = record
+                completed_pairs[(problem["id"], alias)] = record
+                print(f"  {record['status']} ({record['tests_passed']}/{record['tests_run']} "
+                      f"tests run); report: {record['report']}")
+                current = list(latest.values())
+                write_csv(run_dir / "summary.csv", SUMMARY_COLUMNS, aggregate(current, args.models))
+                columns, rows = comparison(current, problems, args.models)
+                write_csv(run_dir / "comparisons.csv", columns, rows)
+    finally:
+        if args.keep_cluster:
+            try:
+                subprocess.run([sys.executable, str(WORKSPACE / "run_agent.py"), "down"],
+                               cwd=WORKSPACE, capture_output=True)
+            except Exception:
+                pass
 
     print(f"Results: {run_dir}")
     return 0 if all(record["status"] in TERMINAL for record in latest.values()) else 1

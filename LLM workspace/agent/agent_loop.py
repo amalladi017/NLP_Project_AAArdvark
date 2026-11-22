@@ -19,6 +19,7 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 
 from mcp import Client
 
@@ -325,7 +326,12 @@ async def run_mock(session: Client, tools: list, *, monitor: Monitor, **_) -> di
 
 async def run_precomputed(session: Client, tools: list, *, monitor: Monitor, **_) -> dict:
     """Run code produced by aardvark_inference through the MCP sandbox."""
-    payload = json.loads(os.environ["AARDVARK_INFERENCE_PAYLOAD"])
+    if "AARDVARK_INFERENCE_PAYLOAD" in os.environ:
+        payload = json.loads(os.environ["AARDVARK_INFERENCE_PAYLOAD"])
+    elif Path("/state/inference_payload.json").is_file():
+        payload = json.loads(Path("/state/inference_payload.json").read_text(encoding="utf-8"))
+    else:
+        raise RuntimeError("No inference payload found in environment or /state/inference_payload.json")
     code = payload["code"]
     examples = payload["examples"]
     test_kind = payload.get("test_kind", "example")
@@ -368,6 +374,8 @@ async def run_precomputed(session: Client, tools: list, *, monitor: Monitor, **_
                        "input": example["input"], "expected": example["output"], "actual": output,
                        "stderr": stderr,
                        "sandbox_wall_seconds": wall_seconds})
+        if not passed:
+            break
 
     # Run every test (no early exit) so all failing tests get recorded.
     failed = [str(check["test"]) for check in checks if not check["passed"]]
