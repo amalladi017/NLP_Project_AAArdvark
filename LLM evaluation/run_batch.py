@@ -273,9 +273,9 @@ def main() -> int:
     journal = run_dir / "results.jsonl"
     latest = load_records(journal)
 
-    for problem in problems:
-        for alias in args.models:
-            model = models[alias]
+    for alias in args.models:
+        model = models[alias]
+        for problem in problems:
             key = digest([selection, problem["problem_sha256"],
                           problem["tests_sha256"], alias])
             if key in latest and latest[key]["status"] in TERMINAL:
