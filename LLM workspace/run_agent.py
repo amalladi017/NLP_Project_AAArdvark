@@ -518,7 +518,9 @@ def cmd_solve(ns: argparse.Namespace) -> int:
             "--env", "AARDVARK_MCP_URL=http://" + MCP_NAME + ":" + str(MCP_PORT) + "/mcp",
         ]
         if inference_payload is not None:
-            agent_cmd += ["--env", "AARDVARK_INFERENCE_PAYLOAD=" + inference_payload]
+            env_file = STATE_DIR / "inference_payload.env"
+            env_file.write_text("AARDVARK_INFERENCE_PAYLOAD=" + inference_payload + "\n", encoding="utf-8")
+            agent_cmd += ["--env-file", CLUSTER_STATE + "/inference_payload.env"]
         if ns.backend == "gemini":
             key = os.getenv("GEMINI_API_KEY") or read_dotenv_key()
             if not key:
