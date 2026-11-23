@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -18,13 +19,11 @@ def stable_hash(value: object) -> str:
 
 
 def strip_code_fences(raw: str) -> str:
-    """Simple formatting cleanup ONLY; never run, evaluate or repair the code."""
+    """Extract code from ```python ... ``` or ``` ... ``` anywhere in the response."""
     stripped = raw.strip()
-    lines = stripped.splitlines()
-    if len(lines) >= 3 and lines[0].strip().lower() in {"```python", "```py", "```"}:
-        for index in range(2, len(lines)):
-            if lines[index].strip() == "```":
-                return "\n".join(lines[1:index]).strip() + "\n"
+    match = re.search(r'```(?:python|py)?\s*(.*?)\s*```', stripped, re.DOTALL | re.IGNORECASE)
+    if match:
+        return match.group(1).strip() + "\n"
     return stripped + "\n"
 
 
