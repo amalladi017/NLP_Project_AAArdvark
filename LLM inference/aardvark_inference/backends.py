@@ -43,6 +43,7 @@ def local_chat_generate(
         "stream": False,
         "temperature": temperature,
         "max_tokens": max_tokens,
+        "reasoning_effort": "none",
     }
     if seed is not None:
         payload["seed"] = seed
@@ -60,7 +61,9 @@ def local_chat_generate(
         raise RuntimeError(f"Unable to reach local inference server: {exc}") from exc
     try:
         choice = body["choices"][0]
-        content = choice["message"]["content"]
+        content = choice["message"].get("content") or ""
+        if not content.strip() and choice["message"].get("reasoning"):
+            content = choice["message"]["reasoning"]
         if not isinstance(content, str) or not content.strip():
             raise ValueError("Model returned empty or non-text content")
     except (KeyError, IndexError, TypeError) as exc:

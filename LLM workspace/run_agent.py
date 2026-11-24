@@ -80,7 +80,7 @@ MCP_PORT = 8931
 # sources against the outer container's filesystem, so these are what the
 # inner containers must be given - never the Windows host paths.
 CLUSTER_STATE = "/cluster-state"
-CLUSTER_PROBLEM = "/cluster-problem.json"
+CLUSTER_PROBLEM = "/cluster-state/problem.json"
 CLUSTER_RESULTS = "/cluster-results"
 
 
@@ -304,8 +304,11 @@ def cluster_running() -> bool:
     return out == CLUSTER_NAME
 
 
-def start_cluster(problem: Path) -> None:
+def start_cluster(problem: Path | None = None) -> None:
     """Start the outer container: a private Docker daemon holding everything."""
+    if cluster_running():
+        return
+
     run("docker", "rm", "--force", CLUSTER_NAME, quiet=True)
     STATE_DIR.mkdir(parents=True, exist_ok=True)
     run("docker", "volume", "create", RESULTS_VOLUME, check=True, quiet=True)
@@ -322,8 +325,6 @@ def start_cluster(problem: Path) -> None:
         # bind mounts propagate, so solution.py and the transcript appear on
         # the host live while the run is in flight.
         "--mount", "type=bind,source=" + str(STATE_DIR) + ",target=" + CLUSTER_STATE,
-        "--mount", "type=bind,source=" + str(problem.resolve())
-                   + ",target=" + CLUSTER_PROBLEM + ",readonly",
         # Durable results volume, passed through to the MCP container below.
         "--mount", "type=volume,source=" + RESULTS_VOLUME
                    + ",target=" + CLUSTER_RESULTS,
@@ -467,6 +468,8 @@ def cmd_solve(ns: argparse.Namespace) -> int:
     problem = Path(ns.problem)
     if not problem.is_file():
         sys.exit("error: no such problem file: " + str(problem))
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(problem.resolve(), STATE_DIR / "problem.json")
 
     inference_payload = None
     if ns.backend == "precomputed":
@@ -506,10 +509,9 @@ def cmd_solve(ns: argparse.Namespace) -> int:
 
         agent_cmd = [
             "run", "--rm", "--network", NETWORK,
-            # No bind mounts at all and an immutable root filesystem: the model
-            # has no files to read or write, only MCP tools.
             "--read-only",
             "--tmpfs", "/tmp:rw,noexec,nosuid,size=32m",
+            "--mount", "type=bind,source=" + CLUSTER_STATE + ",target=/state,readonly",
             "--cap-drop", "ALL",
             "--security-opt", "no-new-privileges",
             "--pids-limit", "256",
@@ -518,7 +520,9 @@ def cmd_solve(ns: argparse.Namespace) -> int:
             "--env", "AARDVARK_MCP_URL=http://" + MCP_NAME + ":" + str(MCP_PORT) + "/mcp",
         ]
         if inference_payload is not None:
-            agent_cmd += ["--env", "AARDVARK_INFERENCE_PAYLOAD=" + inference_payload]
+            (STATE_DIR / "inference_payload.json").write_text(inference_payload, encoding="utf-8")
+            if len(inference_payload.encode("utf-8")) < 16000:
+                agent_cmd += ["--env", "AARDVARK_INFERENCE_PAYLOAD=" + inference_payload]
         if ns.backend == "gemini":
             key = os.getenv("GEMINI_API_KEY") or read_dotenv_key()
             if not key:

@@ -41,4 +41,4 @@ def build_user_prompt(problem: dict) -> str:
             f"Example {i} input:\n{example['input']}\n"
             f"Example {i} output:\n{example['output']}"
         )
-    return "\n\n".join(chunks) + "\n\nWrite the Python 3 solution now."
+    return "\n\n".join(chunks) + "\n\nCRITICAL: Output ONLY complete, executable Python 3 source code. Do NOT output any introductory text, conversational greetings, explanations, or markdown prose outside code blocks. Write the solution now."
