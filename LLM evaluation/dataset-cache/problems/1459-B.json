@@ -1,0 +1,23 @@
+{
+  "id": "1459/B",
+  "title": "Move and Turn",
+  "description": "A robot is standing at the origin of the infinite two-dimensional plane. Each second the robot moves exactly $$$1$$$ meter in one of the four cardinal directions: north, south, west, and east. For the first step the robot can choose any of the four directions, but then at the end of every second it has to turn 90 degrees left or right with respect to the direction it just moved in. For example, if the robot has just moved north or south, the next step it takes has to be either west or east, and vice versa.\n\nThe robot makes exactly $$$n$$$ steps from its starting position according to the rules above. How many different points can the robot arrive to at the end? The final orientation of the robot can be ignored.",
+  "input_format": "The only line contains a single integer $$$n$$$ ($$$1 \\leq n \\leq 1000$$$) — the number of steps the robot makes.",
+  "output_format": "Print a single integer — the number of different possible locations after exactly $$$n$$$ steps.",
+  "time_limit": 2.0,
+  "memory_limit": 512.0,
+  "examples": [
+    {
+      "input": "1",
+      "output": "4"
+    },
+    {
+      "input": "2",
+      "output": "4"
+    },
+    {
+      "input": "3",
+      "output": "12"
+    }
+  ]
+}

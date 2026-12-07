@@ -1,0 +1,10 @@
+[
+  {
+    "input": "4\r\n1\r\n6\r\n3\r\n98\r\n",
+    "output": "Kosuke\r\nSakurako\r\nKosuke\r\nSakurako\r\n"
+  },
+  {
+    "input": "100\r\n100\r\n99\r\n98\r\n97\r\n96\r\n95\r\n94\r\n93\r\n92\r\n91\r\n90\r\n89\r\n88\r\n87\r\n86\r\n85\r\n84\r\n83\r\n82\r\n81\r\n80\r\n79\r\n78\r\n77\r\n76\r\n75\r\n74\r\n73\r\n72\r\n71\r\n70\r\n69\r\n68\r\n67\r\n66\r\n65\r\n64\r\n63\r\n62\r\n61\r\n60\r\n59\r\n58\r\n57\r\n56\r\n55\r\n54\r\n53\r\n52\r\n51\r\n50\r\n49\r\n48\r\n47\r\n46\r\n45\r\n44\r\n43\r\n42\r\n41\r\n40\r\n39\r\n38\r\n37\r\n36\r\n35\r\n34\r\n33\r\n32\r\n31\r\n30\r\n29\r\n28\r\n27\r\n26\r\n25\r\n24\r\n23\r\n22\r\n21\r\n20\r\n19\r\n18\r\n17\r\n16\r\n15\r\n14\r\n13\r\n12\r\n11\r\n10\r\n9\r\n8\r\n7\r\n6\r\n5\r\n4\r\n3\r\n2\r\n1\r\n",
+    "output": "Sakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\nSakurako\nKosuke\n"
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "input": "3\r\n2 1 3\r\n",
+    "output": "Finite\r\n7\r\n"
+  },
+  {
+    "input": "3\r\n1 2 3\r\n",
+    "output": "Infinite\r\n"
+  },
+  {
+    "input": "99\r\n3 1 3 1 3 1 2 1 3 1 3 1 2 1 3 1 3 1 3 1 3 1 2 1 2 1 3 1 2 1 2 1 3 1 3 1 2 1 3 1 3 1 3 1 3 1 2 1 2 1 3 1 3 1 2 1 2 1 2 1 3 1 3 1 3 1 2 1 2 1 3 1 2 1 2 1 3 1 3 1 2 1 3 1 3 1 2 1 3 1 3 1 3 1 3 1 2 1 2\r\n",
+    "output": "Finite\r\n341\r\n"
+  },
+  {
+    "input": "100\r\n3 1 3 1 2 1 2 3 1 2 3 2 3 2 3 2 3 1 2 1 2 3 1 2 3 2 1 2 1 3 2 3 1 2 3 1 2 3 1 3 2 1 2 1 3 2 1 2 1 3 1 3 2 1 2 1 2 1 2 3 2 1 2 1 2 3 2 3 2 1 3 2 1 2 1 2 1 3 1 3 1 2 1 2 3 2 1 2 3 2 3 1 3 2 3 1 2 3 2 3\r\n",
+    "output": "Infinite\r\n"
+  },
+  {
+    "input": "100\r\n1 2 1 2 1 2 1 2 1 3 1 3 1 2 1 3 1 2 1 3 1 2 1 3 1 2 1 2 1 3 1 2 1 2 1 3 1 3 1 2 1 2 1 3 1 2 1 3 1 3 1 3 1 3 1 3 1 3 1 3 1 2 1 3 1 3 1 3 1 2 1 2 1 2 1 2 1 2 1 2 1 3 1 3 1 2 1 2 1 2 1 3 1 2 1 3 1 2 1 2\r\n",
+    "output": "Finite\r\n331\r\n"
+  },
+  {
+    "input": "100\r\n1 3 2 3 2 1 3 2 3 1 2 1 3 1 2 1 3 1 2 1 3 2 3 2 1 2 1 3 2 1 3 2 3 1 3 1 3 1 3 1 3 2 3 2 3 2 3 1 2 1 2 3 1 3 2 3 2 3 2 3 2 3 2 1 3 1 2 3 1 2 3 2 1 2 3 1 2 1 3 2 1 2 1 2 1 3 1 2 1 2 1 2 3 1 2 1 3 1 3 1\r\n",
+    "output": "Infinite\r\n"
+  },
+  {
+    "input": "99\r\n1 2 1 2 1 2 1 3 1 2 1 3 1 3 1 2 1 3 1 3 1 2 1 2 1 2 1 3 1 3 1 3 1 3 1 3 1 3 1 2 1 3 1 2 1 3 1 3 1 2 1 2 1 3 1 2 1 2 1 2 1 3 1 2 1 2 1 3 1 2 1 2 1 3 1 3 1 2 1 2 1 3 1 2 1 3 1 2 1 3 1 3 1 3 1 2 1 3 1\r\n",
+    "output": "Finite\r\n331\r\n"
+  },
+  {
+    "input": "100\r\n2 1 3 1 3 1 3 1 2 1 2 1 3 1 2 1 3 1 2 1 3 1 2 1 3 1 3 1 3 1 2 1 2 1 2 1 3 1 3 1 2 1 2 1 2 1 2 1 2 1 2 1 3 1 2 1 2 1 3 1 3 1 2 1 2 1 2 1 3 1 2 1 2 1 3 1 2 1 3 1 3 1 3 1 2 1 2 1 3 1 2 1 2 1 2 1 3 1 3 1\r\n",
+    "output": "Finite\r\n329\r\n"
+  },
+  {
+    "input": "2\r\n3 2\r\n",
+    "output": "Infinite\r\n"
+  },
+  {
+    "input": "3\r\n3 1 2\r\n",
+    "output": "Finite\r\n6\r\n"
+  },
+  {
+    "input": "11\r\n3 1 2 1 3 1 2 1 3 1 2\r\n",
+    "output": "Finite\r\n32\r\n"
+  },
+  {
+    "input": "2\r\n3 1\r\n",
+    "output": "Finite\r\n4\r\n"
+  },
+  {
+    "input": "4\r\n1 3 1 2\r\n",
+    "output": "Finite\r\n10\r\n"
+  },
+  {
+    "input": "4\r\n3 1 2 3\r\n",
+    "output": "Infinite\r\n"
+  },
+  {
+    "input": "8\r\n3 1 2 1 3 1 2 1\r\n",
+    "output": "Finite\r\n22\r\n"
+  },
+  {
+    "input": "8\r\n3 1 2 1 3 1 3 1\r\n",
+    "output": "Finite\r\n25\r\n"
+  },
+  {
+    "input": "2\r\n1 2\r\n",
+    "output": "Finite\r\n3\r\n"
+  },
+  {
+    "input": "4\r\n3 1 2 1\r\n",
+    "output": "Finite\r\n9\r\n"
+  },
+  {
+    "input": "16\r\n3 1 2 1 3 1 2 1 2 1 3 1 3 1 2 1\r\n",
+    "output": "Finite\r\n49\r\n"
+  },
+  {
+    "input": "5\r\n3 1 2 1 2\r\n",
+    "output": "Finite\r\n12\r\n"
+  },
+  {
+    "input": "4\r\n2 3 1 2\r\n",
+    "output": "Infinite\r\n"
+  },
+  {
+    "input": "3\r\n1 3 2\r\n",
+    "output": "Infinite\r\n"
+  },
+  {
+    "input": "4\r\n3 1 3 2\r\n",
+    "output": "Infinite\r\n"
+  },
+  {
+    "input": "2\r\n2 3\r\n",
+    "output": "Infinite\r\n"
+  },
+  {
+    "input": "3\r\n2 3 1\r\n",
+    "output": "Infinite\r\n"
+  },
+  {
+    "input": "2\r\n2 1\r\n",
+    "output": "Finite\r\n3\r\n"
+  },
+  {
+    "input": "3\r\n1 2 1\r\n",
+    "output": "Finite\r\n6\r\n"
+  },
+  {
+    "input": "5\r\n2 1 3 1 2\r\n",
+    "output": "Finite\r\n13\r\n"
+  },
+  {
+    "input": "15\r\n2 1 2 1 2 1 2 1 2 1 2 1 2 1 2\r\n",
+    "output": "Finite\r\n42\r\n"
+  },
+  {
+    "input": "15\r\n1 2 1 2 1 2 1 2 1 2 1 2 1 2 1\r\n",
+    "output": "Finite\r\n42\r\n"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "id": "2008/A",
+  "title": "Sakurako's Exam",
+  "description": "Today, Sakurako has a math exam. The teacher gave the array, consisting of $$$a$$$ ones and $$$b$$$ twos.\n\nIn an array, Sakurako must place either a '+' or a '-' in front of each element so that the sum of all elements in the array equals $$$0$$$.\n\nSakurako is not sure if it is possible to solve this problem, so determine whether there is a way to assign signs such that the sum of all elements in the array equals $$$0$$$.",
+  "input_format": "The first line contains a single integer $$$t$$$ ($$$1\\le t\\le 100$$$)  — the number of test cases.\n\nThe only line of each test case contains two integers $$$a$$$ and $$$b$$$ ($$$0\\le a,b<10$$$)  — the number of '1's and the number of '2's in the array.",
+  "output_format": "For each test case, output \"Yes\" if you can make the sum of the entire array equal to $$$0$$$, and \"No\" otherwise.\n\nYou can output each letter in any case (lowercase or uppercase). For example, the strings \"yEs\", \"yes\", \"Yes\", and \"YES\" will be accepted as a positive answer.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "5\n0 1\n0 3\n2 0\n2 3\n3 1",
+      "output": "NO\nNO\nYES\nYES\nNO"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "input": "6\r\nabc\r\nacb\r\nbac\r\nbca\r\ncab\r\ncba\r\n",
+    "output": "YES\r\nYES\r\nYES\r\nNO\r\nNO\r\nYES\r\n"
+  },
+  {
+    "input": "5\r\ncab\r\nacb\r\ncba\r\nbac\r\nbca\r\n",
+    "output": "NO\r\nYES\r\nYES\r\nYES\r\nNO\r\n"
+  },
+  {
+    "input": "3\r\nabc\r\nabc\r\nabc\r\n",
+    "output": "YES\r\nYES\r\nYES\r\n"
+  },
+  {
+    "input": "6\r\nabc\r\nabc\r\nabc\r\nabc\r\nabc\r\nabc\r\n",
+    "output": "YES\r\nYES\r\nYES\r\nYES\r\nYES\r\nYES\r\n"
+  },
+  {
+    "input": "1\r\nabc\r\n",
+    "output": "YES\r\n"
+  }
+]

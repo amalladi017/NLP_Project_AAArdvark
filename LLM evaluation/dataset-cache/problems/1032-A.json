@@ -1,0 +1,19 @@
+{
+  "id": "1032/A",
+  "title": "Kitchen Utensils",
+  "description": "The king's birthday dinner was attended by $$$k$$$ guests. The dinner was quite a success: every person has eaten several dishes (though the number of dishes was the same for every person) and every dish was served alongside with a new set of kitchen utensils.\n\nAll types of utensils in the kingdom are numbered from $$$1$$$ to $$$100$$$. It is known that every set of utensils is the same and consist of different types of utensils, although every particular type may appear in the set at most once. For example, a valid set of utensils can be composed of one fork, one spoon and one knife.\n\nAfter the dinner was over and the guests were dismissed, the king wondered what minimum possible number of utensils could be stolen. Unfortunately, the king has forgotten how many dishes have been served for every guest but he knows the list of all the utensils left after the dinner. Your task is to find the minimum possible number of stolen utensils.",
+  "input_format": "The first line contains two integer numbers $$$n$$$ and $$$k$$$ ($$$1 \\le n \\le 100, 1 \\le k \\le 100$$$)  — the number of kitchen utensils remaining after the dinner and the number of guests correspondingly.\n\nThe next line contains $$$n$$$ integers $$$a_1, a_2, \\ldots, a_n$$$ ($$$1 \\le a_i \\le 100$$$)  — the types of the utensils remaining. Equal values stand for identical utensils while different values stand for different utensils.",
+  "output_format": "Output a single value — the minimum number of utensils that could be stolen by the guests.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "5 2\n1 2 2 1 3",
+      "output": "1"
+    },
+    {
+      "input": "10 3\n1 3 3 1 3 5 5 5 5 100",
+      "output": "14"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "1926/A",
+  "title": "Vlad and the Best of Five",
+  "description": "Vladislav has a string of length $$$5$$$, whose characters are each either $$$\\texttt{A}$$$ or $$$\\texttt{B}$$$.\n\nWhich letter appears most frequently: $$$\\texttt{A}$$$ or $$$\\texttt{B}$$$?",
+  "input_format": "The first line of the input contains an integer $$$t$$$ ($$$1 \\leq t \\leq 32$$$) — the number of test cases.\n\nThe only line of each test case contains a string of length $$$5$$$ consisting of letters $$$\\texttt{A}$$$ and $$$\\texttt{B}$$$.\n\nAll $$$t$$$ strings in a test are different (distinct).",
+  "output_format": "For each test case, output one letter ($$$\\texttt{A}$$$ or $$$\\texttt{B}$$$) denoting the character that appears most frequently in the string.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "8\nABABB\nABABA\nBBBAB\nAAAAA\nBBBBB\nBABAA\nAAAAB\nBAAAA",
+      "output": "B\nA\nB\nA\nB\nA\nA\nA"
+    }
+  ]
+}

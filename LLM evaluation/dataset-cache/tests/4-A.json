@@ -1,0 +1,82 @@
+[
+  {
+    "input": "8\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "5\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "4\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "3\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "2\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "1\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "7\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "6\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "10\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "9\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "53\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "77\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "32\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "44\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "98\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "99\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "90\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "67\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "100\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "88\r\n",
+    "output": "YES\r\n"
+  }
+]

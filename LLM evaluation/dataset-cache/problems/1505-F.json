@@ -1,0 +1,15 @@
+{
+  "id": "1505/F",
+  "title": "Math",
+  "description": "*The two images are equivalent, feel free to use either one.",
+  "input_format": "The input contains a single integer $$$a$$$ ($$$-100 \\le a \\le 100$$$).",
+  "output_format": "Output the result – an integer number.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "1",
+      "output": "1"
+    }
+  ]
+}

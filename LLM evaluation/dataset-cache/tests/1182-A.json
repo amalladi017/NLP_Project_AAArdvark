@@ -1,0 +1,90 @@
+[
+  {
+    "input": "4\r\n",
+    "output": "4"
+  },
+  {
+    "input": "1\r\n",
+    "output": "0"
+  },
+  {
+    "input": "17\r\n",
+    "output": "0"
+  },
+  {
+    "input": "36\r\n",
+    "output": "262144"
+  },
+  {
+    "input": "47\r\n",
+    "output": "0"
+  },
+  {
+    "input": "60\r\n",
+    "output": "1073741824"
+  },
+  {
+    "input": "56\r\n",
+    "output": "268435456"
+  },
+  {
+    "input": "27\r\n",
+    "output": "0"
+  },
+  {
+    "input": "11\r\n",
+    "output": "0"
+  },
+  {
+    "input": "12\r\n",
+    "output": "64"
+  },
+  {
+    "input": "39\r\n",
+    "output": "0"
+  },
+  {
+    "input": "59\r\n",
+    "output": "0"
+  },
+  {
+    "input": "2\r\n",
+    "output": "2"
+  },
+  {
+    "input": "8\r\n",
+    "output": "16"
+  },
+  {
+    "input": "5\r\n",
+    "output": "0"
+  },
+  {
+    "input": "7\r\n",
+    "output": "0"
+  },
+  {
+    "input": "44\r\n",
+    "output": "4194304"
+  },
+  {
+    "input": "57\r\n",
+    "output": "0"
+  },
+  {
+    "input": "3\r\n",
+    "output": "0"
+  },
+  {
+    "input": "19\r\n",
+    "output": "0"
+  },
+  {
+    "input": "18\r\n",
+    "output": "512"
+  },
+  {
+    "input": "6\r\n",
+    "output": "8"
+  }
+]

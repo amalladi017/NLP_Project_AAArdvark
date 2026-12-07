@@ -1,0 +1,82 @@
+[
+  {
+    "input": "1\r\n",
+    "output": "Ehab"
+  },
+  {
+    "input": "2\r\n",
+    "output": "Mahmoud"
+  },
+  {
+    "input": "10000\r\n",
+    "output": "Mahmoud"
+  },
+  {
+    "input": "33333\r\n",
+    "output": "Ehab"
+  },
+  {
+    "input": "5\r\n",
+    "output": "Ehab"
+  },
+  {
+    "input": "1000000000\r\n",
+    "output": "Mahmoud"
+  },
+  {
+    "input": "999999999\r\n",
+    "output": "Ehab"
+  },
+  {
+    "input": "123123123\r\n",
+    "output": "Ehab"
+  },
+  {
+    "input": "22222221\r\n",
+    "output": "Ehab"
+  },
+  {
+    "input": "22222220\r\n",
+    "output": "Mahmoud"
+  },
+  {
+    "input": "3\r\n",
+    "output": "Ehab"
+  },
+  {
+    "input": "4\r\n",
+    "output": "Mahmoud"
+  },
+  {
+    "input": "6\r\n",
+    "output": "Mahmoud"
+  },
+  {
+    "input": "7\r\n",
+    "output": "Ehab"
+  },
+  {
+    "input": "8\r\n",
+    "output": "Mahmoud"
+  },
+  {
+    "input": "9\r\n",
+    "output": "Ehab"
+  },
+  {
+    "input": "10\r\n",
+    "output": "Mahmoud"
+  },
+  {
+    "input": "536870912\r\n",
+    "output": "Mahmoud"
+  },
+  {
+    "input": "536870913\r\n",
+    "output": "Ehab"
+  },
+  {
+    "input": "536870911\r\n",
+    "output": "Ehab"
+  }
+]

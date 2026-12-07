@@ -1,0 +1,19 @@
+{
+  "id": "1017/F",
+  "title": "The Neutral Zone",
+  "description": "Notice: unusual memory limit!\n\nAfter the war, destroyed cities in the neutral zone were restored. And children went back to school.\n\nThe war changed the world, as well as education. In those hard days, a new math concept was created.\n\nAs we all know, logarithm function can be described as: $$$$$$ \\log(p_1^{a_1}p_2^{a_2}...p_k^{a_2}) = a_1 \\log p_1 + a_2 \\log p_2 + ... + a_k \\log p_k $$$$$$ Where $$$p_1^{a_1}p_2^{a_2}...p_k^{a_2}$$$ is the prime factorization of a integer. A problem is that the function uses itself in the definition. That is why it is hard to calculate.\n\nSo, the mathematicians from the neutral zone invented this: $$$$$$ \\text{exlog}_f(p_1^{a_1}p_2^{a_2}...p_k^{a_2}) = a_1 f(p_1) + a_2 f(p_2) + ... + a_k f(p_k) $$$$$$\n\nNotice that $$$\\text{exlog}_f(1)$$$ is always equal to $$$0$$$.\n\nThis concept for any function $$$f$$$ was too hard for children. So teachers told them that $$$f$$$ can only be a polynomial of degree no more than $$$3$$$ in daily uses (i.e., $$$f(x) = Ax^3+Bx^2+Cx+D$$$).\n\n\"Class is over! Don't forget to do your homework!\" Here it is: $$$$$$ \\sum_{i=1}^n \\text{exlog}_f(i) $$$$$$\n\nHelp children to do their homework. Since the value can be very big, you need to find the answer modulo $$$2^{32}$$$.",
+  "input_format": "The only line contains five integers $$$n$$$, $$$A$$$, $$$B$$$, $$$C$$$, and $$$D$$$ ($$$1 \\le n \\le 3 \\cdot 10^8$$$, $$$0 \\le A,B,C,D \\le 10^6$$$).",
+  "output_format": "Print the answer modulo $$$2^{32}$$$.",
+  "time_limit": 5.0,
+  "memory_limit": 16.0,
+  "examples": [
+    {
+      "input": "12 0 0 1 0",
+      "output": "63"
+    },
+    {
+      "input": "4 1 2 3 4",
+      "output": "136"
+    }
+  ]
+}

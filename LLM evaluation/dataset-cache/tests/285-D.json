@@ -1,0 +1,66 @@
+[
+  {
+    "input": "3\r\n",
+    "output": "18\r\n"
+  },
+  {
+    "input": "5\r\n",
+    "output": "1800\r\n"
+  },
+  {
+    "input": "13\r\n",
+    "output": "695720788\r\n"
+  },
+  {
+    "input": "1\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "2\r\n",
+    "output": "0\r\n"
+  },
+  {
+    "input": "4\r\n",
+    "output": "0\r\n"
+  },
+  {
+    "input": "6\r\n",
+    "output": "0\r\n"
+  },
+  {
+    "input": "15\r\n",
+    "output": "150347555\r\n"
+  },
+  {
+    "input": "16\r\n",
+    "output": "0\r\n"
+  },
+  {
+    "input": "7\r\n",
+    "output": "670320\r\n"
+  },
+  {
+    "input": "8\r\n",
+    "output": "0\r\n"
+  },
+  {
+    "input": "9\r\n",
+    "output": "734832000\r\n"
+  },
+  {
+    "input": "10\r\n",
+    "output": "0\r\n"
+  },
+  {
+    "input": "11\r\n",
+    "output": "890786230\r\n"
+  },
+  {
+    "input": "12\r\n",
+    "output": "0\r\n"
+  },
+  {
+    "input": "14\r\n",
+    "output": "0\r\n"
+  }
+]

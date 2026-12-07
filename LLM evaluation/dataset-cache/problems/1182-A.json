@@ -1,0 +1,19 @@
+{
+  "id": "1182/A",
+  "title": "Filling Shapes",
+  "description": "You have a given integer $$$n$$$. Find the number of ways to fill all $$$3 \\times n$$$ tiles with the shape described in the picture below. Upon filling, no empty spaces are allowed. Shapes cannot overlap.\n\nThis picture describes when $$$n = 4$$$. The left one is the shape and the right one is $$$3 \\times n$$$ tiles.",
+  "input_format": "The only line contains one integer $$$n$$$ ($$$1 \\le n \\le 60$$$) — the length.",
+  "output_format": "Print the number of ways to fill.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "4",
+      "output": "4"
+    },
+    {
+      "input": "1",
+      "output": "0"
+    }
+  ]
+}

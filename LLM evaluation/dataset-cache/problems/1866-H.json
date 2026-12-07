@@ -1,0 +1,23 @@
+{
+  "id": "1866/H",
+  "title": "Happy Sets",
+  "description": "Define a set $$$A$$$ as a child of set $$$B$$$ if and only if for each element of value $$$x$$$ that is in $$$A$$$, there exists an element of value $$$x+1$$$ that is in $$$B$$$.\n\nGiven integers $$$N$$$ and $$$K$$$. In order to make Chaneka happy, you must find the number of different arrays containing $$$N$$$ sets $$$[S_1, S_2, S_3, \\ldots, S_N]$$$ such that: - Each set can only contain zero or more different integers from $$$1$$$ to $$$K$$$. - There exists a way to rearrange the order of the array of sets into $$$[S'_1, S'_2, S'_3, \\ldots, S'_N]$$$ such that $$$S'_i$$$ is a child of $$$S'_{i+1}$$$ for each $$$1\\leq i\\leq N-1$$$.\n\nPrint the answer modulo $$$998\\,244\\,353$$$.\n\nTwo sets are considered different if and only if there is at least one value that only occurs in one of the two sets.\n\nTwo arrays of sets are considered different if and only if there is at least one index $$$i$$$ such that the sets at index $$$i$$$ in the two arrays are different.",
+  "input_format": "The only line contains two integers $$$N$$$ and $$$K$$$ ($$$1 \\leq N,K \\leq 2\\cdot10^5$$$) — the number of sets in the array and the maximum limit for the values in the sets.",
+  "output_format": "An integer representing the number of different arrays of sets that satisfy the problem condition, modulo $$$998\\,244\\,353$$$.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "2 2",
+      "output": "11"
+    },
+    {
+      "input": "1 3",
+      "output": "8"
+    },
+    {
+      "input": "3 1",
+      "output": "4"
+    }
+  ]
+}

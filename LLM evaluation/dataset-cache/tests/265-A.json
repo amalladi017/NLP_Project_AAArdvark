@@ -1,0 +1,78 @@
+[
+  {
+    "input": "RGB\r\nRRR\r\n",
+    "output": "2\r\n"
+  },
+  {
+    "input": "RRRBGBRBBB\r\nBBBRR\r\n",
+    "output": "3\r\n"
+  },
+  {
+    "input": "BRRBGBRGRBGRGRRGGBGBGBRGBRGRGGGRBRRRBRBBBGRRRGGBBB\r\nBBRBGGRGRGBBBRBGRBRBBBBRBRRRBGBBGBBRRBBGGRBRRBRGRB\r\n",
+    "output": "15\r\n"
+  },
+  {
+    "input": "G\r\nRRBBRBRRBR\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "RRRRRBRRBRRGRBGGRRRGRBBRBBBBBRGRBGBRRGBBBRBBGBRGBB\r\nB\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "RRGGBRGRBG\r\nBRRGGBBGGR\r\n",
+    "output": "7\r\n"
+  },
+  {
+    "input": "BBRRGBGGRGBRGBRBRBGR\r\nGGGRBGGGBRRRRGRBGBGRGRRBGRBGBG\r\n",
+    "output": "15\r\n"
+  },
+  {
+    "input": "GBRRBGBGBBBBRRRGBGRRRGBGBBBRGR\r\nRRGBRRGRBBBBBBGRRBBR\r\n",
+    "output": "8\r\n"
+  },
+  {
+    "input": "BRGRRGRGRRGBBGBBBRRBBRRBGBBGRGBBGGRGBRBGGGRRRBGGBB\r\nRGBBGRRBBBRRGRRBRBBRGBBGGGRGBGRRRRBRBGGBRBGGGRGBRR\r\n",
+    "output": "16\r\n"
+  },
+  {
+    "input": "GGRGGBRRGRGBRRGGRBBGGRRGBBBGBBBGGRBGGBRBBRGBRRRBRG\r\nGGRGRRRRRRRRRGBBBBRGBRGRGRRGBBRGGBRBBRBGBRGRRRRGGR\r\n",
+    "output": "18\r\n"
+  },
+  {
+    "input": "RBBRBGBBGGGBRRBGBRGRRGGRBBBBGRBGGBRRBGBBRBRGBBGGGG\r\nBRRGRBGRBGBRGBRBGGBBBGBBRGRBGRGRBGRBGGRRBGBRGRRBBG\r\n",
+    "output": "23\r\n"
+  },
+  {
+    "input": "RRGGRRBRGRGBRGBRGBBRGGGBRBGBRGBRGGBRBRGBGRRBBGGRBR\r\nBRGRBBBGRBGRRGGRRRRRRRRGGGGGGGGBGGGGGGGRGRBBRGRGBR\r\n",
+    "output": "14\r\n"
+  },
+  {
+    "input": "RBRBRRRRRGGR\r\nBBBBRRGGBGRBRGBBRGGGRGGBRRBRBRBGGG\r\n",
+    "output": "12\r\n"
+  },
+  {
+    "input": "GGRGGGBRGRGRBBRGGGRBGRRR\r\nGBBBBGBGBGBBBRGGRGGBGRRGRRRGBGB\r\n",
+    "output": "12\r\n"
+  },
+  {
+    "input": "RGRBGBRBBGBRRGGGBBGBRRBGRGBBBBBGRRRGGRBB\r\nBGR\r\n",
+    "output": "2\r\n"
+  },
+  {
+    "input": "R\r\nB\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR\r\nRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR\r\n",
+    "output": "50\r\n"
+  },
+  {
+    "input": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR\r\nGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "R\r\nGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG\r\n",
+    "output": "1\r\n"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "id": "1739/C",
+  "title": "Card Game",
+  "description": "Consider a game with $$$n$$$ cards ($$$n$$$ is even). Each card has a number written on it, between $$$1$$$ and $$$n$$$. All numbers on the cards are different. We say that a card with number $$$x$$$ is stronger than a card with number $$$y$$$ if $$$x > y$$$.\n\nTwo players, Alex and Boris, play this game. In the beginning, each of them receives exactly $$$\\frac{n}{2}$$$ cards, so each card belongs to exactly one player. Then, they take turns. Alex goes first, then Boris, then Alex again, and so on.\n\nOn a player's turn, he must play exactly one of his cards. Then, if the opponent doesn't have any cards stronger than the card played, the opponent loses, and the game ends. Otherwise, the opponent has to play a stronger card (exactly one card as well). These two cards are removed from the game, and the turn ends. If there are no cards left, the game ends in a draw; otherwise it's the opponent's turn.\n\nConsider all possible ways to distribute the cards between two players, so that each of them receives exactly half of the cards. You have to calculate three numbers:\n\n- the number of ways to distribute the cards so that Alex wins;\n- the number of ways to distribute the cards so that Boris wins;\n- the number of ways to distribute the cards so that the game ends in a draw.\n\nYou may assume that both players play optimally (i. e. if a player can win no matter how his opponent plays, he wins). Two ways to distribute the cards are different if there is at least one card such that, in one of these ways, it is given to Alex, and in the other way, it is given to Boris.\n\nFor example, suppose $$$n = 4$$$, Alex receives the cards $$$[2, 3]$$$, and Boris receives the cards $$$[1, 4]$$$. Then the game may go as follows:\n\n- if Alex plays the card $$$2$$$, then Boris has to respond with the card $$$4$$$. Then, Alex's turn ends, and Boris' turn starts. Boris has only one card left, which is $$$1$$$; he plays it, and Alex responds with the card $$$3$$$. So, the game ends in a draw;\n- if Alex plays the card $$$3$$$, then Boris has to respond with the card $$$4$$$. Then, Alex's turn ends, and Boris' turn starts. Boris has only one card left, which is $$$1$$$; he plays it, and Alex responds with the card $$$2$$$. So, the game ends in a draw.\n\nSo, in this case, the game ends in a draw.",
+  "input_format": "The first line contains one integer $$$t$$$ ($$$1 \\le t \\le 30$$$) — the number of test cases.\n\nThen, $$$t$$$ lines follow. The $$$i$$$-th line contains one even integer $$$n$$$ ($$$2 \\le n \\le 60$$$).",
+  "output_format": "For each test case, print three integers:\n\n- the number of ways to distribute the cards so that Alex wins;\n- the number of ways to distribute the cards so that Boris wins;\n- the number of ways to distribute the cards so that the game ends in a draw.\n\nSince the answers can be large, print them modulo $$$998244353$$$.",
+  "time_limit": 2.0,
+  "memory_limit": 512.0,
+  "examples": [
+    {
+      "input": "5\n2\n4\n6\n8\n60",
+      "output": "1 0 1\n3 2 1\n12 7 1\n42 27 1\n341102826 248150916 1"
+    }
+  ]
+}

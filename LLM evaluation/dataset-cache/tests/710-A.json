@@ -1,0 +1,98 @@
+[
+  {
+    "input": "e4\r\n",
+    "output": "8\r\n"
+  },
+  {
+    "input": "a1\r\n",
+    "output": "3\r\n"
+  },
+  {
+    "input": "h8\r\n",
+    "output": "3\r\n"
+  },
+  {
+    "input": "a4\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "g7\r\n",
+    "output": "8\r\n"
+  },
+  {
+    "input": "e1\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "b2\r\n",
+    "output": "8\r\n"
+  },
+  {
+    "input": "c7\r\n",
+    "output": "8\r\n"
+  },
+  {
+    "input": "h6\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "c8\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "h2\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "h5\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "a8\r\n",
+    "output": "3\r\n"
+  },
+  {
+    "input": "f8\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "h1\r\n",
+    "output": "3\r\n"
+  },
+  {
+    "input": "f2\r\n",
+    "output": "8\r\n"
+  },
+  {
+    "input": "e8\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "h3\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "b8\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "g8\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "d8\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "h4\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "b1\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "a2\r\n",
+    "output": "5\r\n"
+  }
+]

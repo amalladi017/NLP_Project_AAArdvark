@@ -1,0 +1,15 @@
+{
+  "id": "1971/A",
+  "title": "My First Sorting Problem",
+  "description": "You are given two integers $$$x$$$ and $$$y$$$.\n\nOutput two integers: the minimum of $$$x$$$ and $$$y$$$, followed by the maximum of $$$x$$$ and $$$y$$$.",
+  "input_format": "The first line contains a single integer $$$t$$$ ($$$1 \\leq t \\leq 100$$$) — the number of test cases.\n\nThe only line of each test case contains two space-separated integers $$$x$$$ and $$$y$$$ ($$$0 \\leq x, y \\leq 9$$$).",
+  "output_format": "For each test case, output two integers: the minimum of $$$x$$$ and $$$y$$$, followed by the maximum of $$$x$$$ and $$$y$$$.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "10\n1 9\n8 4\n1 4\n3 4\n2 0\n2 4\n6 9\n3 3\n0 0\n9 9",
+      "output": "1 9\n4 8\n1 4\n3 4\n0 2\n2 4\n6 9\n3 3\n0 0\n9 9"
+    }
+  ]
+}

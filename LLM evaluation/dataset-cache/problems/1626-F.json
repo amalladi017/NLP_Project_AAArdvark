@@ -1,0 +1,19 @@
+{
+  "id": "1626/F",
+  "title": "A Random Code Problem",
+  "description": "You are given an integer array $$$a_0, a_1, \\dots, a_{n - 1}$$$, and an integer $$$k$$$. You perform the following code with it:\n\nYour task is to calculate the expected value of the variable ans after performing this code.\n\nNote that the input is generated according to special rules (see the input format section).",
+  "input_format": "The only line contains six integers $$$n$$$, $$$a_0$$$, $$$x$$$, $$$y$$$, $$$k$$$ and $$$M$$$ ($$$1 \\le n \\le 10^7$$$; $$$1 \\le a_0, x, y < M \\le 998244353$$$; $$$1 \\le k \\le 17$$$).\n\nThe array $$$a$$$ in the input is constructed as follows:\n\n- $$$a_0$$$ is given in the input;\n- for every $$$i$$$ from $$$1$$$ to $$$n - 1$$$, the value of $$$a_i$$$ can be calculated as $$$a_i = (a_{i - 1} \\cdot x + y) \\bmod M$$$.",
+  "output_format": "Let the expected value of the variable ans after performing the code be $$$E$$$. It can be shown that $$$E \\cdot n^k$$$ is an integer. You have to output this integer modulo $$$998244353$$$.",
+  "time_limit": 3.0,
+  "memory_limit": 512.0,
+  "examples": [
+    {
+      "input": "3 10 3 5 13 88",
+      "output": "382842030"
+    },
+    {
+      "input": "2 15363 270880 34698 17 2357023",
+      "output": "319392398"
+    }
+  ]
+}

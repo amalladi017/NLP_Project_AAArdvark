@@ -1,0 +1,19 @@
+{
+  "id": "1505/B",
+  "title": "DMCA",
+  "description": "Many people are aware of DMCA – Digital Millennium Copyright Act. But another recently proposed DMCA – Digital Millennium Calculation Act – is much less known.\n\nIn this problem you need to find a root of a number according to this new DMCA law.",
+  "input_format": "The input contains a single integer $$$a$$$ ($$$1 \\le a \\le 1000000$$$).",
+  "output_format": "Output the result – an integer number.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "1",
+      "output": "1"
+    },
+    {
+      "input": "81",
+      "output": "9"
+    }
+  ]
+}

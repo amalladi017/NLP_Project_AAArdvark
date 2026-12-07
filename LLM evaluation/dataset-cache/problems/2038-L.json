@@ -1,0 +1,23 @@
+{
+  "id": "2038/L",
+  "title": "Bridge Renovation",
+  "description": "Recently, Monocarp started working as a director of a park located near his house. The park is quite large, so it even has a small river splitting it into several zones. Several bridges are built across this river. Three of these bridges are especially old and need to be repaired.\n\nAll three bridges have the same length but differ in width. Their widths are $$$18$$$, $$$21$$$ and $$$25$$$ units, respectively.\n\nDuring the park renovation process, Monocarp has to replace the old planks that served as the surface of the bridges with the new ones.\n\nPlanks are sold with a standard length of $$$60$$$ units. Monocarp already knows that he needs $$$n$$$ planks for each bridge. But since the bridges have different widths, he needs $$$n$$$ planks of length $$$18$$$ for the first bridge, $$$n$$$ planks of length $$$21$$$ for the second one, and $$$n$$$ planks of length $$$25$$$ for the last one.\n\nWorkers in charge of renovation have no problem with cutting planks into parts but refuse to join planks, since it creates weak spots and looks ugly.\n\nMonocarp wants to buy as few planks as possible but struggles to calculate the required number of planks. Can you help him?",
+  "input_format": "The first and only line contains a single integer $$$n$$$ ($$$1 \\le n \\le 1000$$$) — the number of planks required for each of the three bridges.",
+  "output_format": "Print a single integer — the minimum number of planks of standard length ($$$60$$$ units) Monocarp needs to cover all three bridges if the planks can be cut into parts.",
+  "time_limit": 2.0,
+  "memory_limit": 512.0,
+  "examples": [
+    {
+      "input": "1",
+      "output": "2"
+    },
+    {
+      "input": "3",
+      "output": "4"
+    },
+    {
+      "input": "1000",
+      "output": "1167"
+    }
+  ]
+}

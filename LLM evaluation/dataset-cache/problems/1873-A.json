@@ -1,0 +1,15 @@
+{
+  "id": "1873/A",
+  "title": "Short Sort",
+  "description": "There are three cards with letters $$$\\texttt{a}$$$, $$$\\texttt{b}$$$, $$$\\texttt{c}$$$ placed in a row in some order. You can do the following operation at most once:\n\n- Pick two cards, and swap them.",
+  "input_format": "The first line contains a single integer $$$t$$$ ($$$1 \\leq t \\leq 6$$$) — the number of test cases.\n\nThe only line of each test case contains a single string consisting of each of the three characters $$$\\texttt{a}$$$, $$$\\texttt{b}$$$, and $$$\\texttt{c}$$$ exactly once, representing the cards.",
+  "output_format": "For each test case, output \"YES\" if you can make the row $$$\\texttt{abc}$$$ with at most one operation, or \"NO\" otherwise.\n\nYou can output the answer in any case (for example, the strings \"yEs\", \"yes\", \"Yes\" and \"YES\" will be recognized as a positive answer).",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "6\nabc\nacb\nbac\nbca\ncab\ncba",
+      "output": "YES\nYES\nYES\nNO\nNO\nYES"
+    }
+  ]
+}

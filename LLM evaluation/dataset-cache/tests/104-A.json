@@ -1,0 +1,102 @@
+[
+  {
+    "input": "12\r\n",
+    "output": "4"
+  },
+  {
+    "input": "20\r\n",
+    "output": "15"
+  },
+  {
+    "input": "10\r\n",
+    "output": "0"
+  },
+  {
+    "input": "11\r\n",
+    "output": "4"
+  },
+  {
+    "input": "15\r\n",
+    "output": "4"
+  },
+  {
+    "input": "18\r\n",
+    "output": "4"
+  },
+  {
+    "input": "25\r\n",
+    "output": "0"
+  },
+  {
+    "input": "22\r\n",
+    "output": "0"
+  },
+  {
+    "input": "1\r\n",
+    "output": "0"
+  },
+  {
+    "input": "2\r\n",
+    "output": "0"
+  },
+  {
+    "input": "3\r\n",
+    "output": "0"
+  },
+  {
+    "input": "4\r\n",
+    "output": "0"
+  },
+  {
+    "input": "5\r\n",
+    "output": "0"
+  },
+  {
+    "input": "6\r\n",
+    "output": "0"
+  },
+  {
+    "input": "7\r\n",
+    "output": "0"
+  },
+  {
+    "input": "8\r\n",
+    "output": "0"
+  },
+  {
+    "input": "9\r\n",
+    "output": "0"
+  },
+  {
+    "input": "13\r\n",
+    "output": "4"
+  },
+  {
+    "input": "14\r\n",
+    "output": "4"
+  },
+  {
+    "input": "16\r\n",
+    "output": "4"
+  },
+  {
+    "input": "17\r\n",
+    "output": "4"
+  },
+  {
+    "input": "19\r\n",
+    "output": "4"
+  },
+  {
+    "input": "21\r\n",
+    "output": "4"
+  },
+  {
+    "input": "23\r\n",
+    "output": "0"
+  },
+  {
+    "input": "24\r\n",
+    "output": "0"
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "input": "xaxxxxa\r\n",
+    "output": "3\r\n"
+  },
+  {
+    "input": "aaabaa\r\n",
+    "output": "6\r\n"
+  },
+  {
+    "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\n",
+    "output": "50\r\n"
+  },
+  {
+    "input": "ababababababababababababababababababababababababav\r\n",
+    "output": "49\r\n"
+  },
+  {
+    "input": "abababababababababababababababababababababababava\r\n",
+    "output": "49\r\n"
+  },
+  {
+    "input": "abababababababababababababababababababababababavv\r\n",
+    "output": "47\r\n"
+  },
+  {
+    "input": "a\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "ap\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "dya\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "qyax\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "ahaos\r\n",
+    "output": "3\r\n"
+  },
+  {
+    "input": "caidsucitzpblhucxnzcdupstfoourafborgyqwvaymdk\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "wqufdkunalpjjmeolduzppvzabhytailycojjhnsykfhim\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "qfggoxltgxqqirqazusxblbhhuajrjrsuojnwvdnzwymhjx\r\n",
+    "output": "3\r\n"
+  },
+  {
+    "input": "kvujzkexnkqygxalmlpupghpqqsvqsabpbgrhmwixfroghpm\r\n",
+    "output": "3\r\n"
+  },
+  {
+    "input": "ckhklxvduyregcmxabkrbcnxxjlgoaiikpbvuamdvrksefigx\r\n",
+    "output": "5\r\n"
+  },
+  {
+    "input": "yqahbyyoxltryqdmvenemaqnbakglgqolxnaifnqtoclnnqiab\r\n",
+    "output": "9\r\n"
+  },
+  {
+    "input": "ass\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "xaxax\r\n",
+    "output": "3\r\n"
+  }
+]

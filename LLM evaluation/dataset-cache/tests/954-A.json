@@ -1,0 +1,46 @@
+[
+  {
+    "input": "5\r\nRUURU\r\n",
+    "output": "3\r\n"
+  },
+  {
+    "input": "17\r\nUUURRRRRUUURURUUU\r\n",
+    "output": "13\r\n"
+  },
+  {
+    "input": "100\r\nUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU\r\n",
+    "output": "100\r\n"
+  },
+  {
+    "input": "100\r\nRRURRUUUURURRRURRRRURRRRRRURRUURRRUUURUURURRURUURUURRUURUURRURURUUUUURUUUUUURRUUURRRURRURRRUURRUUUUR\r\n",
+    "output": "67\r\n"
+  },
+  {
+    "input": "100\r\nUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUURUUUUUUUUUUUUUUUUUUUUU\r\n",
+    "output": "99\r\n"
+  },
+  {
+    "input": "3\r\nRUR\r\n",
+    "output": "2\r\n"
+  },
+  {
+    "input": "1\r\nR\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "5\r\nRURUU\r\n",
+    "output": "3\r\n"
+  },
+  {
+    "input": "1\r\nU\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "2\r\nUR\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "23\r\nUUUUUUUUUUUUUUUUUUUUUUU\r\n",
+    "output": "23\r\n"
+  }
+]

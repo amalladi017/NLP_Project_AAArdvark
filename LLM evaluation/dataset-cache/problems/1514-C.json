@@ -1,0 +1,19 @@
+{
+  "id": "1514/C",
+  "title": "Product 1 Modulo N",
+  "description": "Now you get Baby Ehab's first words: \"Given an integer $$$n$$$, find the longest subsequence of $$$[1,2, \\ldots, n-1]$$$ whose product is $$$1$$$ modulo $$$n$$$.\" Please solve the problem.\n\nA sequence $$$b$$$ is a subsequence of an array $$$a$$$ if $$$b$$$ can be obtained from $$$a$$$ by deleting some (possibly all) elements. The product of an empty subsequence is equal to $$$1$$$.",
+  "input_format": "The only line contains the integer $$$n$$$ ($$$2 \\le n \\le 10^5$$$).",
+  "output_format": "The first line should contain a single integer, the length of the longest subsequence.\n\nThe second line should contain the elements of the subsequence, in increasing order.\n\nIf there are multiple solutions, you can print any.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "5",
+      "output": "3\n1 2 3"
+    },
+    {
+      "input": "8",
+      "output": "4\n1 3 5 7"
+    }
+  ]
+}

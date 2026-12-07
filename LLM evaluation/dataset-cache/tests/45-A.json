@@ -1,0 +1,102 @@
+[
+  {
+    "input": "November\r\n3\r\n",
+    "output": "February\r\n"
+  },
+  {
+    "input": "May\r\n24\r\n",
+    "output": "May\r\n"
+  },
+  {
+    "input": "April\r\n0\r\n",
+    "output": "April\r\n"
+  },
+  {
+    "input": "September\r\n0\r\n",
+    "output": "September\r\n"
+  },
+  {
+    "input": "August\r\n0\r\n",
+    "output": "August\r\n"
+  },
+  {
+    "input": "June\r\n1\r\n",
+    "output": "July\r\n"
+  },
+  {
+    "input": "July\r\n2\r\n",
+    "output": "September\r\n"
+  },
+  {
+    "input": "September\r\n3\r\n",
+    "output": "December\r\n"
+  },
+  {
+    "input": "July\r\n4\r\n",
+    "output": "November\r\n"
+  },
+  {
+    "input": "August\r\n24\r\n",
+    "output": "August\r\n"
+  },
+  {
+    "input": "May\r\n48\r\n",
+    "output": "May\r\n"
+  },
+  {
+    "input": "November\r\n47\r\n",
+    "output": "October\r\n"
+  },
+  {
+    "input": "December\r\n49\r\n",
+    "output": "January\r\n"
+  },
+  {
+    "input": "June\r\n99\r\n",
+    "output": "September\r\n"
+  },
+  {
+    "input": "March\r\n100\r\n",
+    "output": "July\r\n"
+  },
+  {
+    "input": "December\r\n1\r\n",
+    "output": "January\r\n"
+  },
+  {
+    "input": "January\r\n11\r\n",
+    "output": "December\r\n"
+  },
+  {
+    "input": "December\r\n0\r\n",
+    "output": "December\r\n"
+  },
+  {
+    "input": "January\r\n0\r\n",
+    "output": "January\r\n"
+  },
+  {
+    "input": "July\r\n77\r\n",
+    "output": "December\r\n"
+  },
+  {
+    "input": "February\r\n11\r\n",
+    "output": "January\r\n"
+  },
+  {
+    "input": "February\r\n22\r\n",
+    "output": "December\r\n"
+  },
+  {
+    "input": "July\r\n33\r\n",
+    "output": "April\r\n"
+  },
+  {
+    "input": "May\r\n44\r\n",
+    "output": "January\r\n"
+  },
+  {
+    "input": "June\r\n97\r\n",
+    "output": "July\r\n"
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "input": "6\r\nbaabbb\r\n",
+    "output": "bab"
+  },
+  {
+    "input": "10\r\nooopppssss\r\n",
+    "output": "oops"
+  },
+  {
+    "input": "1\r\nz\r\n",
+    "output": "z"
+  },
+  {
+    "input": "3\r\nzww\r\n",
+    "output": "zw"
+  },
+  {
+    "input": "55\r\ncooooonnnnttttteeeeeeeeeeeeessssssssttttttttttttttttttt\r\n",
+    "output": "coonteestt"
+  },
+  {
+    "input": "21\r\ncoodddeeeecccccoooooo\r\n",
+    "output": "codeco"
+  },
+  {
+    "input": "55\r\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\n",
+    "output": "aaaaaaaaaa"
+  },
+  {
+    "input": "36\r\nabbcccddddeeeeeffffffggggggghhhhhhhh\r\n",
+    "output": "abcdefgh"
+  }
+]

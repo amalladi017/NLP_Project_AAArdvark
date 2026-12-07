@@ -1,0 +1,24 @@
+{
+  "manifest_sha256": "748c17f2ae60abe6848d788c61c31e920b6f2d26fef8ae47fc95b24971aedef2",
+  "models": {
+    "qwen25-fp16": {
+      "backend": "local",
+      "id": "qwen2.5:7b-instruct-fp16",
+      "variant": "baseline",
+      "checkpoint": "qwen2.5:7b-instruct-fp16",
+      "max_tokens": 1024,
+      "sampling": "auto",
+      "tier": "tier1_fp16",
+      "compression_type": "baseline",
+      "teacher": "qwen2.5",
+      "student": null
+    }
+  },
+  "difficulty": "easy",
+  "limit_per_tier": 1,
+  "problem_ids": [
+    "1950/B"
+  ],
+  "prompt_version": "codeforces-python-v1",
+  "pipeline_sha256": "de39c5c7234b3fcd265f2fd4d79434724408c6008746bc82d58c922d0d7874e5"
+}

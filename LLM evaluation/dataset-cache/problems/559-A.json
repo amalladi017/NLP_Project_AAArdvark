@@ -1,0 +1,19 @@
+{
+  "id": "559/A",
+  "title": "Gerald's Hexagon",
+  "description": "Gerald got a very curious hexagon for his birthday. The boy found out that all the angles of the hexagon are equal to $$120^\\circ$$. Then he measured the length of its sides, and found that each of them is equal to an integer number of centimeters. There the properties of the hexagon ended and Gerald decided to draw on it.\n\nHe painted a few lines, parallel to the sides of the hexagon. The lines split the hexagon into regular triangles with sides of 1 centimeter. Now Gerald wonders how many triangles he has got. But there were so many of them that Gerald lost the track of his counting. Help the boy count the triangles.",
+  "input_format": "The first and the single line of the input contains 6 space-separated integers a1, a2, a3, a4, a5 and a6 (1 ≤ ai ≤ 1000) — the lengths of the sides of the hexagons in centimeters in the clockwise order. It is guaranteed that the hexagon with the indicated properties and the exactly such sides exists.",
+  "output_format": "Print a single integer — the number of triangles with the sides of one 1 centimeter, into which the hexagon is split.",
+  "time_limit": 2.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "1 1 1 1 1 1",
+      "output": "6"
+    },
+    {
+      "input": "1 2 1 2 1 2",
+      "output": "13"
+    }
+  ]
+}

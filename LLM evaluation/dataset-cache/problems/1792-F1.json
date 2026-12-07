@@ -1,0 +1,27 @@
+{
+  "id": "1792/F1",
+  "title": "Graph Coloring (easy version)",
+  "description": "The only difference between the easy and the hard version is the constraint on $$$n$$$.\n\nYou are given an undirected complete graph on $$$n$$$ vertices. A complete graph is a graph where each pair of vertices is connected by an edge. You have to paint the edges of the graph into two colors, red and blue (each edge will have one color).\n\nA set of vertices $$$S$$$ is red-connected if, for every pair of vertices $$$(v_1, v_2)$$$ such that $$$v_1 \\in S$$$ and $$$v_2 \\in S$$$, there exists a path from $$$v_1$$$ to $$$v_2$$$ that goes only through red edges and vertices from $$$S$$$. Similarly, a set of vertices $$$S$$$ is blue-connected if, for every pair of vertices $$$(v_1, v_2)$$$ such that $$$v_1 \\in S$$$ and $$$v_2 \\in S$$$, there exists a path from $$$v_1$$$ to $$$v_2$$$ that goes only through blue edges and vertices from $$$S$$$.\n\nYou have to paint the graph in such a way that:\n\n- there is at least one red edge;\n- there is at least one blue edge;\n- for each set of vertices $$$S$$$ such that $$$|S| \\ge 2$$$, $$$S$$$ is either red-connected or blue-connected, but not both.\n\nCalculate the number of ways to paint the graph, and print it modulo $$$998244353$$$.",
+  "input_format": "The first (and only) line contains one integer $$$n$$$ ($$$3 \\le n \\le 5 \\cdot 10^3$$$).",
+  "output_format": "Print one integer — the number of ways to paint the graph, taken modulo $$$998244353$$$.",
+  "time_limit": 5.5,
+  "memory_limit": 512.0,
+  "examples": [
+    {
+      "input": "3",
+      "output": "6"
+    },
+    {
+      "input": "4",
+      "output": "50"
+    },
+    {
+      "input": "100",
+      "output": "878752271"
+    },
+    {
+      "input": "1337",
+      "output": "520628749"
+    }
+  ]
+}

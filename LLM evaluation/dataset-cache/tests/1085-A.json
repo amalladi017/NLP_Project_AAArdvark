@@ -1,0 +1,62 @@
+[
+  {
+    "input": "ncteho\r\n",
+    "output": "techno\r\n"
+  },
+  {
+    "input": "erfdcoeocs\r\n",
+    "output": "codeforces\r\n"
+  },
+  {
+    "input": "z\r\n",
+    "output": "z\r\n"
+  },
+  {
+    "input": "bz\r\n",
+    "output": "bz\r\n"
+  },
+  {
+    "input": "tea\r\n",
+    "output": "eat\r\n"
+  },
+  {
+    "input": "code\r\n",
+    "output": "odce\r\n"
+  },
+  {
+    "input": "qwertyuioasdfghjklrtyuiodfghjklqwertyuioasdfssddxb\r\n",
+    "output": "dfogihujyktlrqlwkejrhtgyfudisoaaosidufystsrdedwxqb\r\n"
+  },
+  {
+    "input": "qwertyuioasdfghjklrtyuiodfghjklqwertyuioasdfssd\r\n",
+    "output": "odifugyhtjrkllkqjwhegrftdysuaiooiausydtfrseswdq\r\n"
+  },
+  {
+    "input": "testa\r\n",
+    "output": "steat\r\n"
+  },
+  {
+    "input": "abcdef\r\n",
+    "output": "cdbeaf\r\n"
+  },
+  {
+    "input": "abcdefg\r\n",
+    "output": "decfbga\r\n"
+  },
+  {
+    "input": "qwertyuioasdfghjklrtyuiodfghjklqwertyuioasdfssdda\r\n",
+    "output": "dfogihujyktlrqlwkejrhtgyfudisoaaosidufystsrdedwaq\r\n"
+  },
+  {
+    "input": "zqwertyuioasdfghjklrtyuiodfghjklqwertyuioasdfssd\r\n",
+    "output": "ioudyftgrhljkkjlhqgwfedrstayouiiuoyatsrdefwsqszd\r\n"
+  },
+  {
+    "input": "gecabdfh\r\n",
+    "output": "abcdefgh\r\n"
+  },
+  {
+    "input": "aechs\r\n",
+    "output": "chesa\r\n"
+  }
+]

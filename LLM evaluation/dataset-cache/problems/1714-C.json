@@ -1,0 +1,15 @@
+{
+  "id": "1714/C",
+  "title": "Minimum Varied Number",
+  "description": "Find the minimum number with the given sum of digits $$$s$$$ such that all digits in it are distinct (i.e. all digits are unique).\n\nFor example, if $$$s=20$$$, then the answer is $$$389$$$. This is the minimum number in which all digits are different and the sum of the digits is $$$20$$$ ($$$3+8+9=20$$$).\n\nFor the given $$$s$$$ print the required number.",
+  "input_format": "The first line contains an integer $$$t$$$ ($$$1 \\le t \\le 45$$$) — the number of test cases.\n\nEach test case is specified by a line that contains the only integer $$$s$$$ ($$$1 \\le s \\le 45$$$).",
+  "output_format": "Print $$$t$$$ integers — the answers to the given test cases.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "4\n20\n8\n45\n10",
+      "output": "389\n8\n123456789\n19"
+    }
+  ]
+}

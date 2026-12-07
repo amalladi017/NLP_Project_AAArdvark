@@ -1,0 +1,23 @@
+{
+  "id": "1095/A",
+  "title": "Repeating Cipher",
+  "description": "Polycarp loves ciphers. He has invented his own cipher called repeating.\n\nRepeating cipher is used for strings. To encrypt the string $$$s=s_{1}s_{2} \\dots s_{m}$$$ ($$$1 \\le m \\le 10$$$), Polycarp uses the following algorithm:\n\n- he writes down $$$s_1$$$ ones,\n- he writes down $$$s_2$$$ twice,\n- he writes down $$$s_3$$$ three times,\n- ...\n- he writes down $$$s_m$$$ $$$m$$$ times.\n\nFor example, if $$$s$$$=\"bab\" the process is: \"b\" $$$\\to$$$ \"baa\" $$$\\to$$$ \"baabbb\". So the encrypted $$$s$$$=\"bab\" is \"baabbb\".\n\nGiven string $$$t$$$ — the result of encryption of some string $$$s$$$. Your task is to decrypt it, i. e. find the string $$$s$$$.",
+  "input_format": "The first line contains integer $$$n$$$ ($$$1 \\le n \\le 55$$$) — the length of the encrypted string. The second line of the input contains $$$t$$$ — the result of encryption of some string $$$s$$$. It contains only lowercase Latin letters. The length of $$$t$$$ is exactly $$$n$$$.\n\nIt is guaranteed that the answer to the test exists.",
+  "output_format": "Print such string $$$s$$$ that after encryption it equals $$$t$$$.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "6\nbaabbb",
+      "output": "bab"
+    },
+    {
+      "input": "10\nooopppssss",
+      "output": "oops"
+    },
+    {
+      "input": "1\nz",
+      "output": "z"
+    }
+  ]
+}

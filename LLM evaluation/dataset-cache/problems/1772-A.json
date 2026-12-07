@@ -1,0 +1,15 @@
+{
+  "id": "1772/A",
+  "title": "A+B?",
+  "description": "You are given an expression of the form $$$a{+}b$$$, where $$$a$$$ and $$$b$$$ are integers from $$$0$$$ to $$$9$$$. You have to evaluate it and print the result.",
+  "input_format": "The first line contains one integer $$$t$$$ ($$$1 \\le t \\le 100$$$) — the number of test cases.\n\nEach test case consists of one line containing an expression of the form $$$a{+}b$$$ ($$$0 \\le a, b \\le 9$$$, both $$$a$$$ and $$$b$$$ are integers). The integers are not separated from the $$$+$$$ sign.",
+  "output_format": "For each test case, print one integer — the result of the expression.",
+  "time_limit": 2.0,
+  "memory_limit": 512.0,
+  "examples": [
+    {
+      "input": "4\n4+2\n0+0\n3+7\n8+9",
+      "output": "6\n0\n10\n17"
+    }
+  ]
+}

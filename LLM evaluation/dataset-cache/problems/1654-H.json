@@ -1,0 +1,31 @@
+{
+  "id": "1654/H",
+  "title": "Three Minimums",
+  "description": "Given a list of distinct values, we denote with first minimum, second minimum, and third minimum the three smallest values (in increasing order).\n\nA permutation $$$p_1, p_2, \\dots, p_n$$$ is good if the following statement holds for all pairs $$$(l,r)$$$ with $$$1\\le l < l+2 \\le r\\le n$$$.\n\n- If $$$\\{p_l, p_r\\}$$$ are (not necessarily in this order) the first and second minimum of $$$p_l, p_{l+1}, \\dots, p_r$$$ then the third minimum of $$$p_l, p_{l+1},\\dots, p_r$$$ is either $$$p_{l+1}$$$ or $$$p_{r-1}$$$.\n\nYou are given an integer $$$n$$$ and a string $$$s$$$ of length $$$m$$$ consisting of characters \"<\" and \">\".\n\nCount the number of good permutations $$$p_1, p_2,\\dots, p_n$$$ such that, for all $$$1\\le i\\le m$$$,\n\n- $$$p_i < p_{i+1}$$$ if $$$s_i =$$$ \"<\";\n- $$$p_i > p_{i+1}$$$ if $$$s_i =$$$ \">\".",
+  "input_format": "The first line contains two integers $$$n$$$ and $$$m$$$ ($$$2 \\le n \\le 2 \\cdot 10^5$$$, $$$1 \\leq m \\leq \\min(100, n-1)$$$).\n\nThe second line contains a string $$$s$$$ of length $$$m$$$, consisting of characters \"<\" and \">\".",
+  "output_format": "Print a single integer: the number of good permutations satisfying the constraints described in the statement, modulo $$$998\\,244\\,353$$$.",
+  "time_limit": 8.0,
+  "memory_limit": 1024.0,
+  "examples": [
+    {
+      "input": "5 3\n>>>",
+      "output": "5"
+    },
+    {
+      "input": "5 1\n<",
+      "output": "56"
+    },
+    {
+      "input": "6 5\n<<><>",
+      "output": "23"
+    },
+    {
+      "input": "10 5\n><<><",
+      "output": "83154"
+    },
+    {
+      "input": "1008 20\n<><<>>><<<<<>>>>>>>>",
+      "output": "284142857"
+    }
+  ]
+}

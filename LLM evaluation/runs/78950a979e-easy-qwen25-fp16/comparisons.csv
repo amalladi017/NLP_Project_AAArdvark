@@ -1,0 +1,2 @@
+problem_id,difficulty,rating,qwen25-fp16_status,qwen25-fp16_correct,qwen25-fp16_output_tokens,qwen25-fp16_total_tokens,qwen25-fp16_tokens_per_sec
+1950/B,easy,800,failed,False,94,523,5.44

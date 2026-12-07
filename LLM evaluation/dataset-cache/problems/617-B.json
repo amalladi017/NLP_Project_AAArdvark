@@ -1,0 +1,19 @@
+{
+  "id": "617/B",
+  "title": "Chocolate",
+  "description": "Bob loves everything sweet. His favorite chocolate bar consists of pieces, each piece may contain a nut. Bob wants to break the bar of chocolate into multiple pieces so that each part would contain exactly one nut and any break line goes between two adjacent pieces.\n\nYou are asked to calculate the number of ways he can do it. Two ways to break chocolate are considered distinct if one of them contains a break between some two adjacent pieces and the other one doesn't.\n\nPlease note, that if Bob doesn't make any breaks, all the bar will form one piece and it still has to have exactly one nut.",
+  "input_format": "The first line of the input contains integer n (1 ≤ n ≤ 100) — the number of pieces in the chocolate bar.\n\nThe second line contains n integers ai (0 ≤ ai ≤ 1), where 0 represents a piece without the nut and 1 stands for a piece with the nut.",
+  "output_format": "Print the number of ways to break the chocolate into multiple parts so that each part would contain exactly one nut.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "3\n0 1 0",
+      "output": "1"
+    },
+    {
+      "input": "5\n1 0 1 0 1",
+      "output": "4"
+    }
+  ]
+}

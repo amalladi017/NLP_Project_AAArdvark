@@ -1,0 +1,106 @@
+[
+  {
+    "input": "10\r\n",
+    "output": "16\r\n"
+  },
+  {
+    "input": "8\r\n",
+    "output": "15\r\n"
+  },
+  {
+    "input": "4\r\n",
+    "output": "7\r\n"
+  },
+  {
+    "input": "36\r\n",
+    "output": "67\r\n"
+  },
+  {
+    "input": "32\r\n",
+    "output": "63\r\n"
+  },
+  {
+    "input": "46\r\n",
+    "output": "70\r\n"
+  },
+  {
+    "input": "6\r\n",
+    "output": "10\r\n"
+  },
+  {
+    "input": "13\r\n",
+    "output": "14\r\n"
+  },
+  {
+    "input": "9\r\n",
+    "output": "13\r\n"
+  },
+  {
+    "input": "18\r\n",
+    "output": "31\r\n"
+  },
+  {
+    "input": "20\r\n",
+    "output": "36\r\n"
+  },
+  {
+    "input": "37\r\n",
+    "output": "38\r\n"
+  },
+  {
+    "input": "42\r\n",
+    "output": "71\r\n"
+  },
+  {
+    "input": "50\r\n",
+    "output": "81\r\n"
+  },
+  {
+    "input": "48\r\n",
+    "output": "94\r\n"
+  },
+  {
+    "input": "33\r\n",
+    "output": "45\r\n"
+  },
+  {
+    "input": "49\r\n",
+    "output": "57\r\n"
+  },
+  {
+    "input": "34\r\n",
+    "output": "52\r\n"
+  },
+  {
+    "input": "35\r\n",
+    "output": "43\r\n"
+  },
+  {
+    "input": "37\r\n",
+    "output": "38\r\n"
+  },
+  {
+    "input": "39\r\n",
+    "output": "53\r\n"
+  },
+  {
+    "input": "42\r\n",
+    "output": "71\r\n"
+  },
+  {
+    "input": "14\r\n",
+    "output": "22\r\n"
+  },
+  {
+    "input": "2\r\n",
+    "output": "3\r\n"
+  },
+  {
+    "input": "3\r\n",
+    "output": "4\r\n"
+  },
+  {
+    "input": "5\r\n",
+    "output": "6\r\n"
+  }
+]

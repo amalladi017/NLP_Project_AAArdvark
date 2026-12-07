@@ -1,0 +1,19 @@
+{
+  "id": "742/A",
+  "title": "Arpa’s hard exam and Mehrdad’s naive cheat",
+  "description": "There exists an island called Arpa’s land, some beautiful girls live there, as ugly ones do.\n\nMehrdad wants to become minister of Arpa’s land. Arpa has prepared an exam. Exam has only one question, given n, print the last digit of 1378n.\n\nMehrdad has become quite confused and wants you to help him. Please help, although it's a naive cheat.",
+  "input_format": "The single line of input contains one integer n (0  ≤  n  ≤  109).",
+  "output_format": "Print single integer — the last digit of 1378n.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "1",
+      "output": "8"
+    },
+    {
+      "input": "2",
+      "output": "4"
+    }
+  ]
+}

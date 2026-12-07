@@ -1,0 +1,19 @@
+{
+  "id": "27/E",
+  "title": "Number With The Given Amount Of Divisors",
+  "description": "Given the number n, find the smallest positive integer which has exactly n divisors. It is guaranteed that for the given n the answer will not exceed 1018.",
+  "input_format": "The first line of the input contains integer n (1 ≤ n ≤ 1000).",
+  "output_format": "Output the smallest positive integer with exactly n divisors.",
+  "time_limit": 2.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "4",
+      "output": "6"
+    },
+    {
+      "input": "6",
+      "output": "12"
+    }
+  ]
+}

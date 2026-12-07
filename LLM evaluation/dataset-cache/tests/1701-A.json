@@ -1,0 +1,18 @@
+[
+  {
+    "input": "3\r\n0 0\r\n0 0\r\n1 0\r\n0 1\r\n1 1\r\n1 1\r\n",
+    "output": "0\r\n1\r\n2\r\n"
+  },
+  {
+    "input": "16\r\n0 0\r\n1 1\r\n0 1\r\n1 0\r\n1 0\r\n0 1\r\n0 0\r\n0 0\r\n0 0\r\n0 1\r\n0 1\r\n1 1\r\n1 1\r\n0 0\r\n0 1\r\n0 1\r\n1 1\r\n0 1\r\n1 0\r\n0 0\r\n1 1\r\n1 0\r\n1 1\r\n1 1\r\n0 1\r\n0 0\r\n0 0\r\n1 0\r\n1 0\r\n1 1\r\n1 0\r\n1 0\r\n",
+    "output": "1\r\n1\r\n1\r\n0\r\n1\r\n1\r\n1\r\n1\r\n1\r\n1\r\n1\r\n2\r\n1\r\n1\r\n1\r\n1\r\n"
+  },
+  {
+    "input": "2\r\n1 1\r\n1 1\r\n1 1\r\n1 1\r\n",
+    "output": "2\r\n2\r\n"
+  },
+  {
+    "input": "4\r\n1 1\r\n1 1\r\n1 1\r\n1 1\r\n1 1\r\n1 1\r\n1 1\r\n1 1\r\n",
+    "output": "2\r\n2\r\n2\r\n2\r\n"
+  }
+]

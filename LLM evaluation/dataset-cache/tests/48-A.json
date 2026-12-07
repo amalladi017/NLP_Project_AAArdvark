@@ -1,0 +1,110 @@
+[
+  {
+    "input": "rock\r\nrock\r\nrock\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "paper\r\nrock\r\nrock\r\n",
+    "output": "F\r\n"
+  },
+  {
+    "input": "scissors\r\nrock\r\nrock\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "scissors\r\npaper\r\nrock\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "paper\r\npaper\r\nrock\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "rock\r\npaper\r\nrock\r\n",
+    "output": "M\r\n"
+  },
+  {
+    "input": "rock\r\nscissors\r\nrock\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "paper\r\nscissors\r\nrock\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "scissors\r\nscissors\r\nrock\r\n",
+    "output": "S\r\n"
+  },
+  {
+    "input": "rock\r\nrock\r\npaper\r\n",
+    "output": "S\r\n"
+  },
+  {
+    "input": "paper\r\nrock\r\npaper\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "scissors\r\nrock\r\npaper\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "rock\r\npaper\r\npaper\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "paper\r\npaper\r\npaper\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "scissors\r\npaper\r\npaper\r\n",
+    "output": "F\r\n"
+  },
+  {
+    "input": "rock\r\nscissors\r\npaper\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "paper\r\nscissors\r\npaper\r\n",
+    "output": "M\r\n"
+  },
+  {
+    "input": "scissors\r\nscissors\r\npaper\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "rock\r\nrock\r\nscissors\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "paper\r\nrock\r\nscissors\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "scissors\r\nrock\r\nscissors\r\n",
+    "output": "M\r\n"
+  },
+  {
+    "input": "rock\r\npaper\r\nscissors\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "paper\r\npaper\r\nscissors\r\n",
+    "output": "S\r\n"
+  },
+  {
+    "input": "scissors\r\npaper\r\nscissors\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "rock\r\nscissors\r\nscissors\r\n",
+    "output": "F\r\n"
+  },
+  {
+    "input": "paper\r\nscissors\r\nscissors\r\n",
+    "output": "?\r\n"
+  },
+  {
+    "input": "scissors\r\nscissors\r\nscissors\r\n",
+    "output": "?\r\n"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "id": "897/B",
+  "title": "Chtholly's request",
+  "description": "Chtholly has been thinking about a problem for days:\n\nIf a number is palindrome and length of its decimal representation without leading zeros is even, we call it a zcy number. A number is palindrome means when written in decimal representation, it contains no leading zeros and reads the same forwards and backwards. For example 12321 and 1221 are palindromes and 123 and 12451 are not. Moreover, 1221 is zcy number and 12321 is not.\n\nGiven integers k and p, calculate the sum of the k smallest zcy numbers and output this sum modulo p.\n\nUnfortunately, Willem isn't good at solving this kind of problems, so he asks you for help!",
+  "input_format": "The first line contains two integers k and p (1 ≤ k ≤ 105, 1 ≤ p ≤ 109).",
+  "output_format": "Output single integer — answer to the problem.",
+  "time_limit": 2.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "2 100",
+      "output": "33"
+    },
+    {
+      "input": "5 30",
+      "output": "15"
+    }
+  ]
+}

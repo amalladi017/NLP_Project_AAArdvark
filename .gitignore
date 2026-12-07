@@ -3,6 +3,21 @@
 __pycache__/
 *.pyc
 .env
-/LLM evaluation/dataset-cache/
-/LLM evaluation/runs/
 /LLM evaluation/models-cache/
+
+# Raw HuggingFace parquet caches (1.2 GB) and multi-MB test suites (>5 MB)
+/LLM evaluation/dataset-cache/raw_parquet/
+/LLM evaluation/dataset-cache/tests/715-A.json
+/LLM evaluation/dataset-cache/tests/1051-B.json
+/LLM evaluation/dataset-cache/tests/1958-F.json
+/LLM evaluation/dataset-cache/tests/1704-H2.json
+/LLM evaluation/dataset-cache/tests/852-F.json
+
+# Raw per-problem JSON traces (25k+ files / 295 MB) and redundant zip archives
+# Curated error-analysis traces cited in the paper are preserved under /analysis/paper_examples/
+/LLM evaluation/runs/*.zip
+/LLM evaluation/runs/*/problems/
+
+# Ephemeral large container launch payloads
+/LLM workspace/state/inference_payload.env
+/LLM workspace/state/inference_payload.json

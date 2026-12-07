@@ -1,0 +1,23 @@
+{
+  "id": "454/A",
+  "title": "Little Pony and Crystal Mine",
+  "description": "Twilight Sparkle once got a crystal from the Crystal Mine. A crystal of size n (n is odd; n > 1) is an n × n matrix with a diamond inscribed into it.\n\nYou are given an odd integer n. You need to draw a crystal of size n. The diamond cells of the matrix should be represented by character \"D\". All other cells of the matrix should be represented by character \"*\". Look at the examples to understand what you need to draw.",
+  "input_format": "The only line contains an integer n (3 ≤ n ≤ 101; n is odd).",
+  "output_format": "Output a crystal of size n.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "3",
+      "output": "*D*\nDDD\n*D*"
+    },
+    {
+      "input": "5",
+      "output": "**D**\n*DDD*\nDDDDD\n*DDD*\n**D**"
+    },
+    {
+      "input": "7",
+      "output": "***D***\n**DDD**\n*DDDDD*\nDDDDDDD\n*DDDDD*\n**DDD**\n***D***"
+    }
+  ]
+}

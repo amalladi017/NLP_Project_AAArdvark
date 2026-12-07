@@ -1,0 +1,19 @@
+{
+  "id": "985/A",
+  "title": "Chess Placing",
+  "description": "You are given a chessboard of size 1 × n. It is guaranteed that n is even. The chessboard is painted like this: \"BWBW...BW\".\n\nSome cells of the board are occupied by the chess pieces. Each cell contains no more than one chess piece. It is known that the total number of pieces equals to $$\\frac{\\pi}{2}$$.\n\nIn one step you can move one of the pieces one cell to the left or to the right. You cannot move pieces beyond the borders of the board. You also cannot move pieces to the cells that are already occupied.\n\nYour task is to place all the pieces in the cells of the same color using the minimum number of moves (all the pieces must occupy only the black cells or only the white cells after all the moves are made).",
+  "input_format": "The first line of the input contains one integer n (2 ≤ n ≤ 100, n is even) — the size of the chessboard.\n\nThe second line of the input contains $$\\frac{\\pi}{2}$$ integer numbers $${ \\hat { p } } _ { 1 }, { \\hat { p } } _ { 2 }, \\ldots, { \\hat { p } } _ { \\frac { n } { 2 } }$$ (1 ≤ pi ≤ n) — initial positions of the pieces. It is guaranteed that all the positions are distinct.",
+  "output_format": "Print one integer — the minimum number of moves you have to make to place all the pieces in the cells of the same color.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "6\n1 2 6",
+      "output": "2"
+    },
+    {
+      "input": "10\n1 2 3 4 5",
+      "output": "10"
+    }
+  ]
+}

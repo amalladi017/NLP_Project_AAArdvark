@@ -1,0 +1,38 @@
+[
+  {
+    "input": "2 10\r\nhalf\r\nhalfplus\r\n",
+    "output": "15\r\n"
+  },
+  {
+    "input": "3 10\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\n",
+    "output": "55\r\n"
+  },
+  {
+    "input": "10 328\r\nhalf\r\nhalfplus\r\nhalfplus\r\nhalf\r\nhalfplus\r\nhalf\r\nhalf\r\nhalf\r\nhalfplus\r\nhalfplus\r\n",
+    "output": "258300\r\n"
+  },
+  {
+    "input": "1 2\r\nhalfplus\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "5 6\r\nhalf\r\nhalf\r\nhalfplus\r\nhalf\r\nhalfplus\r\n",
+    "output": "114\r\n"
+  },
+  {
+    "input": "10 2\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\nhalf\r\nhalfplus\r\nhalf\r\nhalfplus\r\nhalf\r\nhalfplus\r\nhalfplus\r\n",
+    "output": "1703\r\n"
+  },
+  {
+    "input": "20 6\r\nhalf\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\nhalf\r\nhalf\r\nhalfplus\r\nhalf\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\nhalf\r\nhalf\r\nhalfplus\r\nhalfplus\r\nhalf\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\n",
+    "output": "6056877\r\n"
+  },
+  {
+    "input": "30 68\r\nhalf\r\nhalf\r\nhalf\r\nhalfplus\r\nhalfplus\r\nhalf\r\nhalf\r\nhalf\r\nhalf\r\nhalf\r\nhalf\r\nhalf\r\nhalf\r\nhalfplus\r\nhalfplus\r\nhalf\r\nhalfplus\r\nhalf\r\nhalfplus\r\nhalf\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\nhalf\r\nhalf\r\nhalf\r\nhalfplus\r\nhalf\r\nhalfplus\r\nhalfplus\r\n",
+    "output": "59847312584\r\n"
+  },
+  {
+    "input": "40 562\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\nhalf\r\nhalf\r\nhalf\r\nhalfplus\r\nhalf\r\nhalf\r\nhalfplus\r\nhalf\r\nhalfplus\r\nhalf\r\nhalfplus\r\nhalf\r\nhalfplus\r\nhalf\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\nhalfplus\r\nhalf\r\nhalf\r\nhalfplus\r\nhalf\r\nhalfplus\r\nhalfplus\r\nhalf\r\nhalf\r\nhalfplus\r\nhalf\r\nhalf\r\nhalfplus\r\nhalfplus\r\n",
+    "output": "486750560068982\r\n"
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "input": "1 1 1\r\n1 1 1\r\n4\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "1 1 3\r\n2 3 4\r\n2\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "1 0 0\r\n1 0 0\r\n1\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "0 0 0\r\n0 0 0\r\n1\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "100 100 100\r\n100 100 100\r\n100\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "100 100 100\r\n100 100 100\r\n1\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "1 10 100\r\n100 10 1\r\n20\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "1 1 1\r\n0 0 0\r\n1\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "0 0 0\r\n1 1 1\r\n1\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "5 5 5\r\n0 0 0\r\n2\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "0 0 0\r\n10 10 10\r\n2\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "21 61 39\r\n63 58 69\r\n44\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "18 95 4\r\n7 1 75\r\n46\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "64 27 81\r\n72 35 23\r\n48\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "6 6 6\r\n11 11 11\r\n7\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "1 2 3\r\n2 4 6\r\n3\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "1 2 3\r\n2 4 6\r\n4\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "99 99 99\r\n99 99 99\r\n89\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "5 0 0\r\n15 0 0\r\n2\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "10 10 10\r\n0 0 0\r\n1\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "1 1 1\r\n1 1 1\r\n15\r\n",
+    "output": "YES\r\n"
+  },
+  {
+    "input": "2 3 5\r\n2 3 5\r\n2\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "2 2 2\r\n3 3 5\r\n3\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "1 2 2\r\n2 4 4\r\n1\r\n",
+    "output": "NO\r\n"
+  },
+  {
+    "input": "1 2 3\r\n1 5 5\r\n2\r\n",
+    "output": "NO\r\n"
+  }
+]

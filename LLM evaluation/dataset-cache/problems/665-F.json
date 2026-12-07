@@ -1,0 +1,19 @@
+{
+  "id": "665/F",
+  "title": "Four Divisors",
+  "description": "If an integer a is divisible by another integer b, then b is called the divisor of a.\n\nFor example: 12 has positive 6 divisors. They are 1, 2, 3, 4, 6 and 12.\n\nLet’s define a function D(n) — number of integers between 1 and n (inclusive) which has exactly four positive divisors.\n\nBetween 1 and 10 only the integers 6, 8 and 10 has exactly four positive divisors. So, D(10) = 3.\n\nYou are given an integer n. You have to calculate D(n).",
+  "input_format": "The only line contains integer n (1 ≤ n ≤ 1011) — the parameter from the problem statement.",
+  "output_format": "Print the only integer c — the number of integers between 1 and n with exactly four divisors.",
+  "time_limit": 10.0,
+  "memory_limit": 768.0,
+  "examples": [
+    {
+      "input": "10",
+      "output": "3"
+    },
+    {
+      "input": "20",
+      "output": "5"
+    }
+  ]
+}

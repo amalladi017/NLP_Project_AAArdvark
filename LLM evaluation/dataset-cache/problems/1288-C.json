@@ -1,0 +1,23 @@
+{
+  "id": "1288/C",
+  "title": "Two Arrays",
+  "description": "You are given two integers $$$n$$$ and $$$m$$$. Calculate the number of pairs of arrays $$$(a, b)$$$ such that:\n\n- the length of both arrays is equal to $$$m$$$;\n- each element of each array is an integer between $$$1$$$ and $$$n$$$ (inclusive);\n- $$$a_i \\le b_i$$$ for any index $$$i$$$ from $$$1$$$ to $$$m$$$;\n- array $$$a$$$ is sorted in non-descending order;\n- array $$$b$$$ is sorted in non-ascending order.\n\nAs the result can be very large, you should print it modulo $$$10^9+7$$$.",
+  "input_format": "The only line contains two integers $$$n$$$ and $$$m$$$ ($$$1 \\le n \\le 1000$$$, $$$1 \\le m \\le 10$$$).",
+  "output_format": "Print one integer – the number of arrays $$$a$$$ and $$$b$$$ satisfying the conditions described above modulo $$$10^9+7$$$.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "2 2",
+      "output": "5"
+    },
+    {
+      "input": "10 1",
+      "output": "55"
+    },
+    {
+      "input": "723 9",
+      "output": "157557417"
+    }
+  ]
+}

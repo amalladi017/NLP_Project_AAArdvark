@@ -1,0 +1,46 @@
+[
+  {
+    "input": "512 4\r\n",
+    "output": "50\r\n"
+  },
+  {
+    "input": "1000000000 9\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "131203 11\r\n",
+    "output": "12\r\n"
+  },
+  {
+    "input": "999999999 50\r\n",
+    "output": "9999\r\n"
+  },
+  {
+    "input": "999999999 49\r\n",
+    "output": "99990\r\n"
+  },
+  {
+    "input": "131203 9\r\n",
+    "output": "130\r\n"
+  },
+  {
+    "input": "900000000 16\r\n",
+    "output": "1\r\n"
+  },
+  {
+    "input": "909090909 50\r\n",
+    "output": "3\r\n"
+  },
+  {
+    "input": "1001 2\r\n",
+    "output": "100\r\n"
+  },
+  {
+    "input": "5 2\r\n",
+    "output": "3\r\n"
+  },
+  {
+    "input": "2 1\r\n",
+    "output": "1\r\n"
+  }
+]

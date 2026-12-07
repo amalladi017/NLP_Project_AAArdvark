@@ -1,0 +1,15 @@
+{
+  "id": "1651/A",
+  "title": "Playoff",
+  "description": "Consider a playoff tournament where $$$2^n$$$ athletes compete. The athletes are numbered from $$$1$$$ to $$$2^n$$$.\n\nThe tournament is held in $$$n$$$ stages. In each stage, the athletes are split into pairs in such a way that each athlete belongs exactly to one pair. In each pair, the athletes compete against each other, and exactly one of them wins. The winner of each pair advances to the next stage, the athlete who was defeated gets eliminated from the tournament.\n\nThe pairs are formed as follows:\n\n- in the first stage, athlete $$$1$$$ competes against athlete $$$2$$$; $$$3$$$ competes against $$$4$$$; $$$5$$$ competes against $$$6$$$, and so on;\n- in the second stage, the winner of the match \"$$$1$$$–$$$2$$$\" competes against the winner of the match \"$$$3$$$–$$$4$$$\"; the winner of the match \"$$$5$$$–$$$6$$$\" competes against the winner of the match \"$$$7$$$–$$$8$$$\", and so on;\n- the next stages are held according to the same rules.\n\nWhen athletes $$$x$$$ and $$$y$$$ compete, the winner is decided as follows:\n\n- if $$$x+y$$$ is odd, the athlete with the lower index wins (i. e. if $$$x < y$$$, then $$$x$$$ wins, otherwise $$$y$$$ wins);\n- if $$$x+y$$$ is even, the athlete with the higher index wins.\n\nThe following picture describes the way the tournament with $$$n = 3$$$ goes.\n\nYour task is the following one: given the integer $$$n$$$, determine the index of the athlete who wins the tournament.",
+  "input_format": "The first line contains one integer $$$t$$$ ($$$1 \\le t \\le 30$$$) — the number of test cases.\n\nEach test case consists of one line containing one integer $$$n$$$ ($$$1 \\le n \\le 30$$$).",
+  "output_format": "For each test case, print one integer — the index of the winner of the tournament.",
+  "time_limit": 2.0,
+  "memory_limit": 512.0,
+  "examples": [
+    {
+      "input": "2\n3\n1",
+      "output": "7\n1"
+    }
+  ]
+}

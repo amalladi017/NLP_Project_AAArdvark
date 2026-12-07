@@ -1,0 +1,10 @@
+[
+  {
+    "input": "8\r\nABABB\r\nABABA\r\nBBBAB\r\nAAAAA\r\nBBBBB\r\nBABAA\r\nAAAAB\r\nBAAAA\r\n",
+    "output": "B\r\nA\r\nB\r\nA\r\nB\r\nA\r\nA\r\nA\r\n"
+  },
+  {
+    "input": "32\r\nAAAAA\r\nBAAAA\r\nABAAA\r\nBBAAA\r\nAABAA\r\nBABAA\r\nABBAA\r\nBBBAA\r\nAAABA\r\nBAABA\r\nABABA\r\nBBABA\r\nAABBA\r\nBABBA\r\nABBBA\r\nBBBBA\r\nAAAAB\r\nBAAAB\r\nABAAB\r\nBBAAB\r\nAABAB\r\nBABAB\r\nABBAB\r\nBBBAB\r\nAAABB\r\nBAABB\r\nABABB\r\nBBABB\r\nAABBB\r\nBABBB\r\nABBBB\r\nBBBBB\r\n",
+    "output": "A\r\nA\r\nA\r\nA\r\nA\r\nA\r\nA\r\nB\r\nA\r\nA\r\nA\r\nB\r\nA\r\nB\r\nB\r\nB\r\nA\r\nA\r\nA\r\nB\r\nA\r\nB\r\nB\r\nB\r\nA\r\nB\r\nB\r\nB\r\nB\r\nB\r\nB\r\nB\r\n"
+  }
+]

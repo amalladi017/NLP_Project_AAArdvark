@@ -1,0 +1,19 @@
+{
+  "id": "84/A",
+  "title": "Toy Army",
+  "description": "The hero of our story, Valera, and his best friend Arcady are still in school, and therefore they spend all the free time playing turn-based strategy \"GAGA: Go And Go Again\". The gameplay is as follows.\n\nThere are two armies on the playing field each of which consists of n men (n is always even). The current player specifies for each of her soldiers an enemy's soldier he will shoot (a target) and then all the player's soldiers shot simultaneously. This is a game world, and so each soldier shoots perfectly, that is he absolutely always hits the specified target. If an enemy soldier is hit, he will surely die. It may happen that several soldiers had been indicated the same target. Killed soldiers do not participate in the game anymore.\n\nThe game \"GAGA\" consists of three steps: first Valera makes a move, then Arcady, then Valera again and the game ends.\n\nYou are asked to calculate the maximum total number of soldiers that may be killed during the game.",
+  "input_format": "The input data consist of a single integer n (2 ≤ n ≤ 108, n is even). Please note that before the game starts there are 2n soldiers on the fields.",
+  "output_format": "Print a single number — a maximum total number of soldiers that could be killed in the course of the game in three turns.",
+  "time_limit": 2.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "2",
+      "output": "3"
+    },
+    {
+      "input": "4",
+      "output": "6"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "402/C",
+  "title": "Searching for Graph",
+  "description": "Let's call an undirected graph of n vertices p-interesting, if the following conditions fulfill:\n\n- the graph contains exactly 2n + p edges;\n- the graph doesn't contain self-loops and multiple edges;\n- for any integer k (1 ≤ k ≤ n), any subgraph consisting of k vertices contains at most 2k + p edges.\n\nA subgraph of a graph is some set of the graph vertices and some set of the graph edges. At that, the set of edges must meet the condition: both ends of each edge from the set must belong to the chosen set of vertices.\n\nYour task is to find a p-interesting graph consisting of n vertices.",
+  "input_format": "The first line contains a single integer t (1 ≤ t ≤ 5) — the number of tests in the input. Next t lines each contains two space-separated integers: n, p (5 ≤ n ≤ 24; p ≥ 0; $$2n + p \\leq \\frac{n(n-1)}{2}$$) — the number of vertices in the graph and the interest value for the appropriate test.\n\nIt is guaranteed that the required graph exists.",
+  "output_format": "For each of the t tests print 2n + p lines containing the description of the edges of a p-interesting graph: the i-th line must contain two space-separated integers ai, bi (1 ≤ ai, bi ≤ n; ai ≠ bi) — two vertices, connected by an edge in the resulting graph. Consider the graph vertices numbered with integers from 1 to n.\n\nPrint the answers to the tests in the order the tests occur in the input. If there are multiple solutions, you can print any of them.",
+  "time_limit": 1.0,
+  "memory_limit": 256.0,
+  "examples": [
+    {
+      "input": "1\n6 0",
+      "output": "1 2\n1 3\n1 4\n1 5\n1 6\n2 3\n2 4\n2 5\n2 6\n3 4\n3 5\n3 6"
+    }
+  ]
+}
