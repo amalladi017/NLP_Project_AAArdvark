@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import pyarrow.parquet as pq
 
-HERE = Path(r"C:\Users\bektic\code\NLP_Project_AAArdvark\LLM evaluation")
+HERE = Path(__file__).resolve().parent / "LLM evaluation"
 CACHE_DIR = HERE / "dataset-cache"
 RAW_DIR = CACHE_DIR / "raw_parquet"
 MANIFEST_PATH = HERE / "manifest.json"
